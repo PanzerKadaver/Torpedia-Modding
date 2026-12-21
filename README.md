@@ -6,6 +6,15 @@ The mods will be added here later.
 
 This is an unofficial fan project. It is not affiliated with the makers of Torpedia.
 
+## AI Usage Disclosure
+
+These mods are made with the help of generative AI: Claude, by Anthropic, used through Claude Code.
+
+- **Made with AI:** most of the code, the tests, the textures and the documentation, this README included.
+- **Done by a human:** PanzerKadaver decides what the mods do and how they look, chooses the costs and the balance, and tests the mods in the game.
+
+The mods themselves contain no AI: they run no AI model and send nothing to an AI service.
+
 ## License
 
 Copyright (C) 2026 PanzerKadaver

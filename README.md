@@ -12,7 +12,7 @@ These mods are made with the help of generative AI: Claude, by Anthropic, used t
 
 - **Made with AI:**
   - most of the code;
-  - the textures, drawn by scripts that Claude wrote, from PanzerKadaver's design choices;
+  - the textures, made by scripts that Claude wrote, from PanzerKadaver's design choices; some of them are modified versions of Torpedia's own images;
   - the headless tests;
   - the code documentation;
   - the project management.

@@ -12,6 +12,7 @@ These mods are made with the help of generative AI: Claude, by Anthropic, used t
 
 - **Made with AI:**
   - most of the code;
+  - the textures, drawn by scripts that Claude wrote, from PanzerKadaver's design choices;
   - the headless tests;
   - the code documentation;
   - the project management.

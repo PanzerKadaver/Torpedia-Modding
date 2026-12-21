@@ -11,7 +11,11 @@ This is an unofficial fan project. It is not affiliated with the makers of Torpe
 These mods are made with the help of generative AI: Claude, by Anthropic, used through Claude Code.
 
 - **Made with AI:** most of the code, the tests, the textures and the documentation, this README included.
-- **Done by a human:** PanzerKadaver decides what the mods do and how they look, chooses the costs and the balance, and tests the mods in the game.
+- **Done by a human (PanzerKadaver):**
+  - the ideas and the game design;
+  - the balance of costs and features;
+  - the object descriptions, in keeping with Torpedia's lore;
+  - the in-game tests, once Claude's headless tests have passed.
 
 The mods themselves contain no AI: they run no AI model and send nothing to an AI service.
 

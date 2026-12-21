@@ -2,7 +2,18 @@
 
 Mods for the game Torpedia.
 
-The mods will be added here later.
+| Mod | What it does | Needs |
+|---|---|---|
+| [Large Sonar](LargeSonar/README.md) | Makes the sonar dial larger, with three buttons to choose its size. | Mod Persistent Data |
+| [Mod Persistent Data](ModPersistentData/README.md) | Lets other mods keep their data in each saved game. For modders, there is a [guide](ModPersistentData/MODDING.md). | |
+
+All of them need [TorpediaML](https://github.com/TorpediaML/TorpediaML).
+
+## Install
+
+1. Download the mods from the [releases](https://github.com/PanzerKadaver/Torpedia-Modding/releases), with the ones that they need.
+2. Unzip them in `Documents\My Games\Torpedia\Mods`. Each mod has its own folder there.
+3. Start the game with `TorpediaML.exe`, and enable the mods in the game's mod list. A mod goes below the ones that it needs.
 
 This is an unofficial fan project. It is not affiliated with the makers of Torpedia.
 

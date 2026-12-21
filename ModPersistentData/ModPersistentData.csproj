@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>1.0.0</Version>
+    <PathMap>$(MSBuildProjectDirectory)=.</PathMap>
+    <DebugType>embedded</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+  </PropertyGroup>
+
+  <!-- The game's, TorpediaML's and Harmony's assemblies are not in this repository. See README.md. -->
+  <ItemGroup>
+    <Reference Include="Torpedia" HintPath="..\refs\Torpedia.dll" Private="false" />
+    <Reference Include="Tomlet" HintPath="..\refs\Tomlet.dll" Private="false" />
+    <Reference Include="ICSharpCode.SharpZipLib" HintPath="..\refs\ICSharpCode.SharpZipLib.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="..\refs\0Harmony.dll" Private="false" />
+    <Reference Include="TorpediaML.Loader" HintPath="..\refs\TorpediaML.Loader.dll" Private="false" />
+  </ItemGroup>
+
+  <Target Name="CopyToMod" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="mod\Code" />
+  </Target>
+
+</Project>

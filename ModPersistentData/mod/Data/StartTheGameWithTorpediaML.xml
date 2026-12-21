@@ -1,0 +1,4 @@
+<Defs>
+    <!-- Only this mod's code makes the tag known. Without TorpediaML the code is not loaded, so the game turns the mod off and says why. -->
+    <ModPersistentDataNeedsTorpediaML Id="ModPersistentData.StartTheGameWithTorpediaML" />
+</Defs>

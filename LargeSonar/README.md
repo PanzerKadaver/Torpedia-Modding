@@ -1,6 +1,6 @@
 # Large Sonar
 
-Makes the sonar dial larger, so it is easier to read. Three buttons in the corner of the sonar panel choose its size: **x1**, **x1.5** or **x2**. Each saved game keeps its own choice; a new game starts at x2.
+Makes the sonar dial larger, so it is easier to read. Buttons in the corner of the sonar panel choose its size: **x1**, **x1.5** or **x2** at first, and you can [pick others](#choose-your-buttons), up to **x2.5**. Each saved game keeps its own size; a new game starts at x2.
 
 | x1, the game's own size | x1.5 | x2 |
 |:---:|:---:|:---:|
@@ -10,8 +10,21 @@ Makes the sonar dial larger, so it is easier to read. Three buttons in the corne
 
 It only changes the display: the sonar's range and what it detects stay the same.
 
-- **Version:** 1.4.0, tested with Torpedia 0.1.6091.
-- **Requires:** TorpediaML 0.5.0 or later, and [Mod Persistent Data](../ModPersistentData/README.md). Without them, the game turns the mod off and shows a message.
+- **Version:** 1.5.0, tested with Torpedia 0.1.6091.
+- **Requires:** TorpediaML 0.6.0 or later, and [Mod Persistent Data](../ModPersistentData/README.md). Without them, the game turns the mod off and shows a message.
+
+## Choose your buttons
+
+Open **Settings**, then **Mod settings**, and pick **Large Sonar** in the list. You can do it from the main menu or during a game. There is a box for each size: x1, x1.25, x1.5, x1.75, x2, x2.25 and x2.5. Tick the ones that you want, then press **Apply**: the buttons change at once.
+
+| Settings > Mod settings > Large Sonar | The sonar at x2, with the seven buttons |
+|:---:|:---:|
+| <img src="images/settings.png" width="480" alt="The Mod settings tab, with a box for each of the seven sizes. x1, x1.5 and x1.75 are ticked."> | <img src="images/seven-buttons.png" width="280" alt="The sonar at x2, with the buttons x1 to x2.5 in the corner"> |
+
+- This choice is for all your saved games.
+- If you untick the size in use, the dial takes the nearest one that is left. Tick it again, and the dial goes back to it.
+- If you untick them all, x1 stays.
+- With many buttons, the panel gets a little wider at the small sizes, to make room for them.
 
 ## Install
 
@@ -20,6 +33,8 @@ It only changes the display: the sonar's range and what it detects stay the same
 3. In the game's mod list, enable **Mod Persistent Data** and **Large Sonar**, with Mod Persistent Data above Large Sonar.
 
 See the [changelog](CHANGELOG.md) for what is new.
+
+To update, replace the files of the mod's folder with the new ones. Your sizes and your buttons are kept.
 
 You can remove the mod at any time: your saves still load. The size is kept in them, as long as Mod Persistent Data stays enabled.
 

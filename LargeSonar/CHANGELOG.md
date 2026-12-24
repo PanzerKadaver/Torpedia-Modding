@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0 - 2026-12-24
+
+- Choose which size buttons the sonar shows, in Settings > Mod settings.
+- Four more sizes: x1.25, x1.75, x2.25 and x2.5. The buttons are x1, x1.5 and x2 until you change them, as before.
+- Needs TorpediaML 0.6.0 or later.
+
 ## 1.4.0 - 2026-12-21
 
 First public version.

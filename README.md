@@ -4,7 +4,7 @@ Mods for the game Torpedia.
 
 | Mod | What it does | Needs |
 |---|---|---|
-| [Large Sonar](LargeSonar/README.md) | Makes the sonar dial larger, with three buttons to choose its size. | Mod Persistent Data |
+| [Large Sonar](LargeSonar/README.md) | Makes the sonar dial larger, with buttons to choose its size, from x1 to x2.5. | Mod Persistent Data |
 | [Mod Persistent Data](ModPersistentData/README.md) | Lets other mods keep their data in each saved game. For modders, there is a [guide](ModPersistentData/MODDING.md). | |
 
 All of them need [TorpediaML](https://github.com/TorpediaML/TorpediaML).

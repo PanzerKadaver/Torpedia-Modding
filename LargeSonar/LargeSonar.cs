@@ -15,7 +15,12 @@ public sealed class LargeSonarMod : ITorpediaMod
     {
         SizeButtons.Failed = e => context.LogError("the size buttons are off until the next launch: " + e);
         context.Harmony.PatchAll(typeof(LargeSonarMod).Assembly);
-        PersistentData.For(context).Field("Dial", () => SonarSize.Scale, scale => SonarSize.Scale = SonarSize.Nearest(scale), SonarSize.First);
+        ModSetting<bool>[] shown = [.. SonarSize.All.Select(size =>
+            context.Settings.Toggle("size-" + SizeButtons.Label(size), "Show the size button " + SizeButtons.Label(size), SonarSize.ShownFirst.Contains(size)))];
+        void Offer() => SonarSize.Offer(SonarSize.All.Where((_, i) => shown[i].Value));
+        Array.ForEach(shown, setting => setting.Changed += _ => Offer());
+        Offer();
+        PersistentData.For(context).Field("Dial", () => SonarSize.Wanted, scale => SonarSize.Wanted = scale, SonarSize.First);
         context.Log("size buttons on the sonar, the size kept in each saved game");
         // Last: if a patch above fails, the game turns the mod off as well.
         context.RegisterDefTag(nameof(LargeSonarNeedsTorpediaML), typeof(LargeSonarNeedsTorpediaML));
@@ -24,8 +29,7 @@ public sealed class LargeSonarMod : ITorpediaMod
 
 /// <summary>
 /// The sonar window's size and layout in the game's design units, before the UI scale. Only the dial grows; the buttons
-/// keep their size at its right, below the row of size buttons. That row is in the very
-/// corner, on the title strip.
+/// keep their size at its right, below the row of size buttons. That row is in the very corner, on the title strip.
 /// </summary>
 public static class SonarSize
 {
@@ -35,7 +39,7 @@ public static class SonarSize
 
     public const float KeyHeight = 19f;
 
-    // All of them must fit between the title and the corner, clear of the dial, at the game's own size.
+    // Wide enough for "x1.25".
     public const float KeyWidth = 25f;
 
     public const float KeyGap = 3f;
@@ -43,12 +47,41 @@ public static class SonarSize
     // From the window's top and right edges to the row of size buttons.
     private const float _corner = 4f;
 
-    public static readonly float[] Choices = [1f, 1.5f, 2f];
+    // What the title strip keeps for the title, from the left, with room for the rounding to whole pixels.
+    private const float _title = 88f;
+
+    /// <summary>The sizes that the player can put on a button, in the game's Mod settings.</summary>
+    public static readonly float[] All = [1f, 1.25f, 1.5f, 1.75f, 2f, 2.25f, 2.5f];
+
+    /// <summary>Those on a button until the player chooses.</summary>
+    public static readonly float[] ShownFirst = [1f, 1.5f, 2f];
+
+    /// <summary>The sizes on the buttons, from the smallest.</summary>
+    public static float[] Choices { get; private set; } = ShownFirst;
 
     /// <summary>The size in a new game, and in a save made without the mod.</summary>
     public const float First = 2f;
 
-    public static float Scale = First;
+    /// <summary>The size chosen last. It is kept as it is when its button goes away, and comes back with it.</summary>
+    public static float Wanted
+    {
+        get;
+        set
+        {
+            field = value;
+            Scale = Nearest(value);
+        }
+    } = First;
+
+    /// <summary>The size of the dial: the nearest to the one wanted that has a button.</summary>
+    public static float Scale { get; private set; } = First;
+
+    /// <summary>Puts these sizes on the buttons. Without any, the dial has the game's size.</summary>
+    public static void Offer(IEnumerable<float> sizes)
+    {
+        Choices = sizes.ToArray() is { Length: > 0 } some ? some : [1f];
+        Scale = Nearest(Wanted);
+    }
 
     /// <summary>The choice nearest to a size, the larger of two as near: a save may hold one that no button has.</summary>
     public static float Nearest(float scale) => Choices.OrderBy(choice => MathF.Abs(choice - scale)).ThenByDescending(choice => choice).First();
@@ -56,15 +89,32 @@ public static class SonarSize
     public static float Dial => _dial * Scale;
 
     public static float2 Window => new(
-        MathF.Ceiling(MathF.Max(SonarWindow.DesignWidth, _edge + Dial + SonarWindow.ColumnGap + SonarWindow.ColumnWidth + _edge)),
-        MathF.Ceiling(MathF.Max(HudLayout.DockHeight, HudWindow.LabelStrip + Dial + _edge)));
+        Width,
+        MathF.Ceiling(MathF.Max(HudLayout.DockHeight, Strip + Dial + _edge)));
+
+    // Many buttons make a small window wider.
+    private static float Width => MathF.Ceiling(MathF.Max(MathF.Max(SonarWindow.DesignWidth, _title + Row + _corner), _edge + Dial + SonarWindow.ColumnGap + SonarWindow.ColumnWidth + _edge));
+
+    private static float Row => (KeyWidth + KeyGap) * Choices.Length - KeyGap;
+
+    /// <summary>What is above the dial: the title strip, or a little more when the row of buttons is long enough to touch the dial.</summary>
+    private static float Strip
+    {
+        get
+        {
+            float radius = Dial * 0.5f;
+            float across = MathF.Max(0f, Width - _corner - Row - _edge - radius);
+            float up = HudWindow.LabelStrip + radius - _corner - KeyHeight;
+            return across * across + up * up > (radius + 1f) * (radius + 1f) ? HudWindow.LabelStrip : _corner + KeyHeight + 1f;
+        }
+    }
 
     public static SonarWindow.SonarLayout Lay(float2 position, float scale, int buttons)
     {
         float dial = Dial * scale;
         float2 centre = new(
             position.X + HudLayout.Px(_edge, scale) + dial * 0.5f,
-            position.Y + HudLayout.Px(HudWindow.LabelStrip, scale) + dial * 0.5f);
+            position.Y + HudLayout.Px(Strip, scale) + dial * 0.5f);
         float2 button = new(HudLayout.Px(SonarWindow.ColumnWidth, scale), HudLayout.Px(SonarWindow.ButtonHeight, scale));
         float gap = HudLayout.Px(SonarWindow.ButtonGap, scale);
         float column = button.Y * buttons + gap * Math.Max(0, buttons - 1);
@@ -191,7 +241,10 @@ public static class SizeButtons
     // The key's skirt shifts the middle of its face up by this much.
     private const float _lift = 1.5f;
 
-    private static readonly string[] _labels = [.. SonarSize.Choices.Select(Label)];
+    // The labels, and the sizes that they were written for.
+    private static string[] _labels = [];
+
+    private static float[]? _labelled;
 
     public static Action<Exception> Failed = _ => { };
 
@@ -219,8 +272,14 @@ public static class SizeButtons
 
     private static void Draw(ImDrawListPtr list, float2 position, float scale)
     {
+        if (_labelled != SonarSize.Choices)
+        {
+            _labelled = SonarSize.Choices;
+            _labels = [.. _labelled.Select(Label)];
+        }
+        string[] labels = _labels;
         float room = HudLayout.Px(SonarSize.KeyWidth, scale) - 2f * HudLayout.Px(_inset, scale);
-        float widest = _labels.Max(label => TextStyles.Measure(TextStyle.Control, label).X);
+        float widest = labels.Max(label => TextStyles.Measure(TextStyle.Control, label).X);
         float fit = widest > 0f ? MathF.Min(1f, room / widest) : 1f;
         // Every button is laid out for the size at the start of the frame, also when one of them changes it.
         float? picked = null;
@@ -230,7 +289,7 @@ public static class SizeButtons
         float2 idealMax = layout.IdealMaxPos;
         ImGui.PushClipRect(position, position + ImGui.GetWindowSize(), intersectWithCurrentClipRect: false);
         ImGui.PushID("largeSonarSize"u8);
-        for (int i = 0; i < _labels.Length; i++)
+        for (int i = 0; i < labels.Length; i++)
         {
             (float2 at, float2 size) = SonarSize.LayKey(position, scale, i);
             bool current = MathF.Abs(SonarSize.Choices[i] - SonarSize.Scale) < 0.01f;
@@ -242,9 +301,9 @@ public static class SizeButtons
             }
             ImGui.PopID();
             TextStyles.PushScaled(TextStyle.Control, fit);
-            float2 text = ImGui.CalcTextSize(_labels[i]);
+            float2 text = ImGui.CalcTextSize(labels[i]);
             float2 middle = at + new float2(size.X * 0.5f, size.Y * 0.5f - HudLayout.Px(_lift, scale));
-            list.AddText(new float2(MathF.Round(middle.X - text.X * 0.5f), MathF.Round(middle.Y - text.Y * 0.5f)), 0xFFFFFFFFu, _labels[i]);
+            list.AddText(new float2(MathF.Round(middle.X - text.X * 0.5f), MathF.Round(middle.Y - text.Y * 0.5f)), 0xFFFFFFFFu, labels[i]);
             TextStyles.Pop();
         }
         ImGui.PopID();
@@ -253,7 +312,7 @@ public static class SizeButtons
         layout.IdealMaxPos = idealMax;
         if (picked is { } choice)
         {
-            SonarSize.Scale = choice;
+            SonarSize.Wanted = choice;
         }
     }
 }

@@ -1,9 +1,12 @@
 id = "large-sonar"
 name = "Large Sonar"
-version = "1.4.0"
+version = "1.5.0"
 author = "PanzerKadaver"
-description = "Makes the sonar dial larger. Three buttons in the corner of the panel choose its size: x1, x1.5 or x2. Your choice is kept in each saved game. Requires TorpediaML (code mod) and Mod Persistent Data."
+description = "Makes the sonar dial larger. Buttons in the corner of the panel choose its size. Pick the ones you want, from x1 to x2.5, in Settings > Mod settings. Your choice is kept in each saved game. Requires TorpediaML (code mod) and Mod Persistent Data."
 requires = ["mod-persistent-data >= 1.0.0"]
 assets = [
 "Data/StartTheGameWithTorpediaML.xml",
 ]
+
+[torpediaml]
+required_version = "0.6.0"

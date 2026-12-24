@@ -1,0 +1,65 @@
+<Defs>
+    <Texture Id="SonarMk3_Dif" Path="Textures/SonarMk3.png" />
+
+    <!-- The game's sonars sweep more slowly, their echoes fade as before, and their descriptions say what the domes do. -->
+    <Sonar Id="SonarMk1" Modify="Patch">
+        <PrefabSummary Modify="Replace">The cheap active sonar every wartime trawler carried: a slow sweep that shows something is out there, not what it is (Sweep 8 s). Adds the Sonar window to the Devices bar. Hears only through the Sonar Domes on the hull (Mk I or II), as far as they reach. In case of error, an orange diode will flash.</PrefabSummary>
+        <Sonar Modify="Patch" SweepSeconds="8" />
+    </Sonar>
+    <Sonar Id="SonarMk2" Modify="Patch">
+        <PrefabSummary Modify="Replace">A hunter-killer sonar from the War, trained to tell rock, wrecks, deposits, fish and threats apart (Sweep 6 s). Adds the Sonar window to the Devices bar. Hears only through the Sonar Domes on the hull (Mk I to III), as far as they reach. In case of error, an orange diode will flash.</PrefabSummary>
+        <ResourceRequirement Modify="Add" Quantity="1">
+            <ThingRef Id="Electronics"/>
+        </ResourceRequirement>
+        <!-- Sharper contacts than the game's (1 degree, smear 1.9, Rock 7), not as sharp as the Mk III's (0.5, 1.2, Rock 5). -->
+        <Sonar Modify="Patch" SweepSeconds="6" RayDegrees="0.75" Smear="1.6">
+            <Rock Modify="Patch" Radius="6" />
+            <Wreck Modify="Patch" Radius="8" />
+            <Deposit Modify="Patch" Radius="10" />
+            <Fish Modify="Patch" Radius="8" />
+            <Threat Modify="Patch" Radius="15" />
+        </Sonar>
+    </Sonar>
+
+    <!-- Two opposite beams (Sonars.cs), finer rays and smaller echoes. -->
+    <Sonar Id="SonarMk3" Parent="Sonar.Base" Tier="3">
+        <BasePowerUsage Value="10" />
+        <DisplayName Value="Sonar Mk III" />
+        <PrefabSummary>A late-War fleet sonar with dual-phased beams and the finest contact resolution on the market (Sweep 5 s, two beams). Adds the Sonar window to the Devices bar. Hears only through the Sonar Domes on the hull (Mk I to IV), as far as they reach. In case of error, an orange diode will flash.</PrefabSummary>
+        <Sprite PixelsPerUnit="256" PivotX="0.5" PivotY="0.25" SizeX="1" SizeY="2" Layer="Devices" Order="0">
+            <TextureRef Id="SonarMk3_Dif" />
+        </Sprite>
+        <PowerLights>
+            <Red X="-0.281" Y="1.356" />
+            <Green X="-0.037" Y="1.356" />
+        </PowerLights>
+        <ResourceRequirement Quantity="5">
+            <ThingRef Id="AdvancedAlloys"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="4">
+            <ThingRef Id="SteelScrews"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="6">
+            <ThingRef Id="Wire"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="3">
+            <ThingRef Id="Electronics"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="2">
+            <ThingRef Id="Computer"/>
+        </ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronSilica" />
+        <Sonar SweepSeconds="5" FadeSeconds="3" RayDegrees="0.5" TellsKinds="true" DefaultRange="200" Smear="1.2" Trail="0.2" Beam="0.9" BeamWidth="3">
+            <Range Metres="100" />
+            <Range Metres="200" />
+            <Range Metres="300" />
+            <Range Metres="400" />
+            <Rock Radius="5" Peak="0.32" />
+            <Wreck Radius="6.5" Peak="0.5" />
+            <Deposit Radius="8" Peak="0.7" />
+            <Fish Radius="6.5" Peak="0.55" />
+            <Threat Radius="12" Peak="0.85" />
+            <Screen Resolution="600" Curvature="0.08" Scanline="0.4" Grain="0.03" Vignette="0.1" RollSpeed="80" Flicker="0.02" Bloom="1.4" EdgeBlur="0.1" EdgeFade="0" ScanlinePitch="6" CornerFit="1" EffectScale="1" />
+        </Sonar>
+    </Sonar>
+</Defs>

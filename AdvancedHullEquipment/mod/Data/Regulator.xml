@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <Texture Id="OsmoticRegulator_Base" Path="Textures/OsmoticRegulator_Base.png" />
+    <Texture Id="OsmoticRegulator_Screen" Path="Textures/OsmoticRegulator_Screen.png" />
+    <Texture Id="OsmoticRegulator_Curve" Path="Textures/OsmoticRegulator_Curve.png" />
+    <Texture Id="OsmoticRegulator_Dot" Path="Textures/OsmoticRegulator_Dot.png" />
+    <Texture Id="OsmoticRegulator_Glow" Path="Textures/OsmoticRegulator_Glow.png" />
+    <Texture Id="OsmoticRegulator_Needle" Path="Textures/OsmoticRegulator_Needle.png" />
+    <!-- A radar of the game that widens nothing: power, operator and saving come from it (code: Regulator.cs).
+         The game wants a positive IdleRangeMultiplier. Never rename the id. -->
+    <Radar Id="OsmoticRegulator" Skill="Engineering" Tier="3" Category="Device">
+        <SearchTerms>
+            <Term>snorkel</Term>
+            <Term>exhaust</Term>
+        </SearchTerms>
+        <Exclude Rule="Block" />
+        <Exclude Rule="Devices" />
+        <Exclude Rule="Furniture" />
+        <BasePowerUsage Value="2" />
+        <DisplayName Value="Osmotic Regulator" />
+        <PrefabSummary>The Depth-Raiders' other secret: the deeper the boat, the more oxygen the sea forces through the membrane. Place it right below the pipe of an Osmotic Snorkel Mk III, then run the exhaust pipe from the console: it has its own pipes inside. While someone operates it, submerged Generators gain power with depth, from half near the surface to full at 240 m. In case of error, an orange diode will flash.</PrefabSummary>
+        <Sprite Name="Body" W="256" H="512" PixelsPerUnit="256" PivotX="0.5" PivotY="0.25" SizeX="1" SizeY="2" Layer="Devices" Order="0">
+            <TextureRef Id="OsmoticRegulator_Base" />
+        </Sprite>
+        <Sprite Name="Screen" W="200" H="126" SizeX="0.78125" SizeY="0.492188" Layer="Devices" Order="1" OccludesLight="false" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="OsmoticRegulator_Screen" />
+            <Position X="0" Y="0.8554688" Z="0" />
+        </Sprite>
+        <Sprite Name="Curve" W="200" H="126" SizeX="0.78125" SizeY="0.492188" Layer="Devices" Order="2" OccludesLight="false" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="OsmoticRegulator_Curve" />
+            <Position X="0" Y="0.8554688" Z="0" />
+        </Sprite>
+        <Sprite Name="Dot" W="32" H="32" SizeX="0.125" SizeY="0.125" Layer="Devices" Order="3" OccludesLight="false" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="OsmoticRegulator_Dot" />
+            <Position X="-0.328125" Y="0.7578125" Z="0" />
+        </Sprite>
+        <Sprite Name="Glow" W="220" H="128" SizeX="0.859375" SizeY="0.5" Layer="Devices" Order="1" OccludesLight="false" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="OsmoticRegulator_Glow" />
+            <Position X="0" Y="-0.15625" Z="0" />
+        </Sprite>
+        <Sprite Name="Needle" W="64" H="64" SizeX="0.25" SizeY="0.25" Layer="Devices" Order="1">
+            <TextureRef Id="OsmoticRegulator_Needle" />
+            <Position X="0.203125" Y="0.3320312" Z="0" />
+        </Sprite>
+        <!-- Its own pipes: the code shows the images of the game's, in front of everything in the view of the pipes. -->
+        <Sprite Name="PipeTop" W="256" H="256" SizeX="1" SizeY="1" Layer="Network" Order="1" OccludesLight="false" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="SnorkelMk2_Linked" />
+            <Position X="0" Y="1" Z="0" />
+        </Sprite>
+        <!-- Its own pipes: the code shows the images of the game's, in front of everything in the view of the pipes. -->
+        <Sprite Name="PipeBottom" W="256" H="256" SizeX="1" SizeY="1" Layer="Network" Order="1" OccludesLight="false" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="SnorkelMk2_Linked" />
+            <Position X="0" Y="0" Z="0" />
+        </Sprite>
+        <PowerLights>
+            <Red X="-0.3594" Y="1.242" />
+            <Green X="-0.2109" Y="1.242" />
+        </PowerLights>
+        <PhysicsProperties Mass="1" Displacement="1" />
+        <Colliders>
+            <BoxCollider IsTrigger="true">
+                <Offset X="0" Y="0.5" />
+                <Size X="1" Y="2" />
+            </BoxCollider>
+        </Colliders>
+        <ResourceRequirement Quantity="4">
+            <ThingRef Id="AdvancedAlloys"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="4">
+            <ThingRef Id="SteelScrews"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="5">
+            <ThingRef Id="Wire"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="2">
+            <ThingRef Id="Electronics"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="2">
+            <ThingRef Id="Computer"/>
+        </ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronSilica" />
+        <RangeMultiplier X="1" Y="1" />
+        <IdleRangeMultiplier Value="1" />
+        <Flammability CanBurn="true" Combustibility="0.1" AutoExtinguish="0.1" DamagePerTick="0.01"/>
+        <InteractCells>
+            <Cell X="0" Y="0" />
+            <!-- In a room 3 cells high, the floor under the console. -->
+            <Cell X="0" Y="-1" />
+        </InteractCells>
+    </Radar>
+</Defs>

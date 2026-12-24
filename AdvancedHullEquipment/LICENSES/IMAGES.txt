@@ -1,0 +1,26 @@
+Advanced Hull Equipment : the images
+
+The GNU General Public License, which applies to the code of this mod, does not cover its images (the Textures folder).
+
+
+1. IMAGES MADE FROM TORPEDIA'S OWN
+
+They are modified versions of images of the game Torpedia. They remain the property of Ahwoo, and cannot be reused elsewhere
+(especially in other games) without their consent.
+
+  OreScannerMk1.png           from the console of the Sonar Mk I
+  OreScannerMk2.png           from the console of the Sonar Mk II
+  OreScannerMk3.png           from the console of the Sonar Mk II
+  SonarMk3.png                from the console of the Sonar Mk II
+  RadarStation_Base.png       from the Radar Station, and the keyboard of the Sonar Mk II
+  SnorkelMk2_Pipe.png         from the pipes
+  SnorkelMk2_Linked.png       from the pipes
+  SnorkelMk2_LinkedIn.png     from the pipes
+  SnorkelMk2_LinkedOut.png    from the pipes
+
+
+2. ALL THE OTHER IMAGES
+
+  Copyright (C) 2026 PanzerKadaver. All rights reserved.
+
+They are new, and are my property. They may only be shared as part of this mod.

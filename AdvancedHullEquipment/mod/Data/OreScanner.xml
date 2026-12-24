@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <Texture Id="OreScannerMk1_Dif" Path="Textures/OreScannerMk1.png" />
+    <Texture Id="OreScannerMk2_Dif" Path="Textures/OreScannerMk2.png" />
+    <Texture Id="OreScannerMk3_Dif" Path="Textures/OreScannerMk3.png" />
+
+    <!-- A scanner has no screen of its own: the code adds its ores to the sweep of the sonar, at the sonar's range.
+         The code also gives every sonar the ranges of the four marks of dome. -->
+    <Sonar Id="OreScannerMk1" Parent="Sonar.Base" Tier="2">
+        <BasePowerUsage Value="12" />
+        <DisplayName Value="Ore Scanner Mk I" />
+        <PrefabSummary>An old War technology, first meant to detect enemy submarines hidden behind rock formations. Recalibrated by miners, it is now able to see common ores through rock (Coal, Iron, Copper, Silica). Requires a working Sonar and Magnetron Domes (Mk I or II) on the hull. In case of error, an orange diode will flash.</PrefabSummary>
+        <Sprite PixelsPerUnit="256" PivotX="0.5" PivotY="0.25" SizeX="1" SizeY="2" Layer="Devices" Order="0">
+            <TextureRef Id="OreScannerMk1_Dif" />
+        </Sprite>
+        <PowerLights>
+            <Red X="-0.344" Y="-0.316" />
+            <Green X="-0.096" Y="-0.316" />
+        </PowerLights>
+        <ResourceRequirement Quantity="2">
+            <ThingRef Id="Glass"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="5">
+            <ThingRef Id="Steel"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="2">
+            <ThingRef Id="SteelScrews"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="3">
+            <ThingRef Id="Wire"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="1">
+            <ThingRef Id="Electronics"/>
+        </ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronSilica" />
+        <Sonar SweepSeconds="5" FadeSeconds="6" RayDegrees="1" TellsKinds="true" DefaultRange="100" Smear="1.5" Trail="0.2" Beam="0.9" BeamWidth="3">
+            <Range Metres="100" />
+            <Range Metres="200" />
+            <Range Metres="300" />
+            <Range Metres="400" />
+            <Rock Radius="7" Peak="0.32" />
+            <Wreck Radius="9" Peak="0.5" />
+            <Deposit Radius="11" Peak="0.85" />
+            <Fish Radius="9" Peak="0.55" />
+            <Threat Radius="17" Peak="0.85" />
+            <Screen Resolution="500" Curvature="0.08" Scanline="0.4" Grain="0.03" Vignette="0.1" RollSpeed="80" Flicker="0.02" Bloom="1.4" EdgeBlur="0.1" EdgeFade="0" ScanlinePitch="6" CornerFit="1" EffectScale="1" />
+        </Sonar>
+    </Sonar>
+    <Sonar Id="OreScannerMk2" Parent="Sonar.Base" Tier="2">
+        <BasePowerUsage Value="18" />
+        <DisplayName Value="Ore Scanner Mk II" />
+        <PrefabSummary>A refined Ore Scanner. Its wave-phase shifting, once used to unmask the Depth-Raiders' silent hulls, now reveals all kinds of ores through rock. Also shows your divers. Requires a working Sonar Mk II or III and Magnetron Domes (Mk I to III) on the hull. In case of error, an orange diode will flash.</PrefabSummary>
+        <Sprite PixelsPerUnit="256" PivotX="0.5" PivotY="0.25" SizeX="1" SizeY="2" Layer="Devices" Order="0">
+            <TextureRef Id="OreScannerMk2_Dif" />
+        </Sprite>
+        <PowerLights>
+            <Red X="-0.281" Y="1.356" />
+            <Green X="-0.037" Y="1.356" />
+        </PowerLights>
+        <ResourceRequirement Quantity="3">
+            <ThingRef Id="Glass"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="5">
+            <ThingRef Id="Alloys"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="4">
+            <ThingRef Id="SteelScrews"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="6">
+            <ThingRef Id="Wire"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="2">
+            <ThingRef Id="Electronics"/>
+        </ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronSilica" />
+        <Sonar SweepSeconds="3.5" FadeSeconds="4.5" RayDegrees="1" TellsKinds="true" DefaultRange="200" Smear="1.5" Trail="0.2" Beam="0.9" BeamWidth="3">
+            <Range Metres="100" />
+            <Range Metres="200" />
+            <Range Metres="300" />
+            <Range Metres="400" />
+            <Rock Radius="7" Peak="0.32" />
+            <Wreck Radius="9" Peak="0.5" />
+            <Deposit Radius="11" Peak="0.85" />
+            <Fish Radius="9" Peak="0.55" />
+            <Threat Radius="17" Peak="0.85" />
+            <Screen Resolution="500" Curvature="0.08" Scanline="0.4" Grain="0.03" Vignette="0.1" RollSpeed="80" Flicker="0.02" Bloom="1.4" EdgeBlur="0.1" EdgeFade="0" ScanlinePitch="6" CornerFit="1" EffectScale="1" />
+        </Sonar>
+    </Sonar>
+    <Sonar Id="OreScannerMk3" Parent="Sonar.Base" Tier="3">
+        <BasePowerUsage Value="24" />
+        <DisplayName Value="Ore Scanner Mk III" />
+        <PrefabSummary>An advanced Ore Scanner, whose signal-filtering computation lets the operator select which kinds of minerals to detect. Also shows your divers. Requires a working Sonar Mk III and Magnetron Domes (Mk I to IV) on the hull. In case of error, an orange diode will flash.</PrefabSummary>
+        <Sprite PixelsPerUnit="256" PivotX="0.5" PivotY="0.25" SizeX="1" SizeY="2" Layer="Devices" Order="0">
+            <TextureRef Id="OreScannerMk3_Dif" />
+        </Sprite>
+        <PowerLights>
+            <Red X="-0.281" Y="1.356" />
+            <Green X="-0.037" Y="1.356" />
+        </PowerLights>
+        <ResourceRequirement Quantity="5">
+            <ThingRef Id="AdvancedAlloys"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="4">
+            <ThingRef Id="SteelScrews"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="6">
+            <ThingRef Id="Wire"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="2">
+            <ThingRef Id="Electronics"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="1">
+            <ThingRef Id="Computer"/>
+        </ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronSilica" />
+        <Sonar SweepSeconds="3.5" FadeSeconds="4.5" RayDegrees="1" TellsKinds="true" DefaultRange="200" Smear="1.5" Trail="0.2" Beam="0.9" BeamWidth="3">
+            <Range Metres="100" />
+            <Range Metres="200" />
+            <Range Metres="300" />
+            <Range Metres="400" />
+            <Rock Radius="7" Peak="0.32" />
+            <Wreck Radius="9" Peak="0.5" />
+            <Deposit Radius="11" Peak="0.85" />
+            <Fish Radius="9" Peak="0.55" />
+            <Threat Radius="17" Peak="0.85" />
+            <Screen Resolution="500" Curvature="0.08" Scanline="0.4" Grain="0.03" Vignette="0.1" RollSpeed="80" Flicker="0.02" Bloom="1.4" EdgeBlur="0.1" EdgeFade="0" ScanlinePitch="6" CornerFit="1" EffectScale="1" />
+        </Sonar>
+    </Sonar>
+</Defs>

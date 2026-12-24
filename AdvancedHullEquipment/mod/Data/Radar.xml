@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <Texture Id="RadarStation_Base" Path="Textures/RadarStation_Base.png" />
+    <Texture Id="RadarStation_Screen" Path="Textures/RadarStation_Screen.png" />
+    <Texture Id="RadarStation_Sweep" Path="Textures/RadarStation_Sweep.png" />
+    <Texture Id="RadarAntennaMk1_Foot" Path="Textures/RadarAntennaMk1_Foot.png" />
+    <Texture Id="RadarAntennaMk1_Views" Path="Textures/RadarAntennaMk1_Views.png" />
+    <Texture Id="RadarAntennaMk1_Halo" Path="Textures/RadarAntennaMk1_Halo.png" />
+    <Texture Id="RadarAntennaMk1_FootHalo" Path="Textures/RadarAntennaMk1_FootHalo.png" />
+    <Texture Id="RadarAntennaMk2_Foot" Path="Textures/RadarAntennaMk2_Foot.png" />
+    <Texture Id="RadarAntennaMk2_Views" Path="Textures/RadarAntennaMk2_Views.png" />
+    <Texture Id="RadarAntennaMk2_Halo" Path="Textures/RadarAntennaMk2_Halo.png" />
+    <Texture Id="RadarAntennaMk2_FootHalo" Path="Textures/RadarAntennaMk2_FootHalo.png" />
+    <Texture Id="RadarAntennaMk3_Foot" Path="Textures/RadarAntennaMk3_Foot.png" />
+    <Texture Id="RadarAntennaMk3_Views" Path="Textures/RadarAntennaMk3_Views.png" />
+    <Texture Id="RadarAntennaMk3_Halo" Path="Textures/RadarAntennaMk3_Halo.png" />
+    <Texture Id="RadarAntennaMk3_FootHalo" Path="Textures/RadarAntennaMk3_FootHalo.png" />
+    <!-- The game's console, same object and same size: with a screen, and a wider view only with an operator and an antenna.
+         The range comes from the antenna (code). The game wants a positive IdleRangeMultiplier: 1 changes nothing. -->
+    <Radar Id="RadarStation" Modify="Patch">
+        <!-- The game's cost is 5 Steel, 2 Steel Screws, 3 Copper Wire, 5 Carbon Paste: the Carbon Paste (the 4th) becomes 2 Electronics. -->
+        <ResourceRequirement Modify="Replace" At="3" Quantity="2">
+            <ThingRef Id="Electronics"/>
+        </ResourceRequirement>
+        <PrefabSummary Modify="Replace">Gives access to the Minimap window from the Devices bar while powered. With a Radar Antenna on the hull and someone operating it, it also expands the FoW vision range.</PrefabSummary>
+        <BasePowerUsage Modify="Patch" Value="2" />
+        <IdleRangeMultiplier Modify="Patch" Value="1" />
+        <Sprite Modify="Replace" Name="Body" W="256" H="512" PixelsPerUnit="256" PivotX="0.5" PivotY="0.25" SizeX="1" SizeY="2" Layer="Devices" Order="0">
+            <TextureRef Id="RadarStation_Base" />
+        </Sprite>
+        <Sprite Modify="Add" Name="Screen" W="160" H="160" SizeX="0.625" SizeY="0.625" Layer="Devices" Order="1">
+            <TextureRef Id="RadarStation_Screen" />
+            <Position X="-0.0625" Y="1.1171875" Z="0" />
+        </Sprite>
+        <Sprite Modify="Add" Name="Sweep" W="160" H="160" SizeX="0.625" SizeY="0.625" Layer="Devices" Order="2">
+            <TextureRef Id="RadarStation_Sweep" />
+            <Position X="-0.0625" Y="1.1171875" Z="0" />
+        </Sprite>
+    </Radar>
+
+    <!-- The Codex shows no range for the radar consoles either: it is that of the antenna. -->
+    <CodexField Id="Radar.IdleRange" Modify="Patch" Page="false" Compare="false" />
+    <CodexField Id="Radar.OperatedRange" Modify="Patch" Page="false" Compare="false" />
+
+    <!-- Upright on the hull: one solid block for the Mk I, two for the others. Their heads change view,
+         196 to a turn, closer together near the side view, or 240 evenly for the Mk II, laid out on a sheet (RadarViews.cs).
+         Y counts from the bottom of the image: the first view, at the top left, has the largest Y.
+         Halo: a full, invisible outline, so that the game's selection line does not follow each mesh of the grille. It is
+         as small as a point until the code opens it: the game tints the images while the antenna is placed and built. -->
+    <Light Id="RadarAntennaMk1" Tier="1" Category="Device" WorksInWater="true">
+        <RotationMode Value="None" />
+        <BasePowerUsage Value="4" />
+        <DisplayName Value="Radar Antenna Mk I" />
+        <PrefabSummary>A crude pre-War weather radar, refurbished into a surface radar (Field of View x1.5). Needs to be connected to a crewed Radar Station. Works down to a depth of 20 m.</PrefabSummary>
+        <Sprite Name="Foot" X="0" Y="0" W="512" H="512" SizeX="2" SizeY="2" Layer="Devices" Order="2">
+            <TextureRef Id="RadarAntennaMk1_Foot" />
+            <Position X="0" Y="-0.5" Z="0" />
+        </Sprite>
+        <Sprite Name="Head" X="0" Y="3648" W="512" H="304" SizeX="2" SizeY="1.1875" Layer="Devices" Order="3">
+            <TextureRef Id="RadarAntennaMk1_Views" />
+            <Position X="0" Y="-0.90625" Z="0" />
+        </Sprite>
+        <Sprite Name="Halo" X="0" Y="912" W="128" H="76" SizeX="2" SizeY="1.1875" Layer="Devices" Order="1" Translucent="true" OccludesLight="false" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="RadarAntennaMk1_Halo" />
+            <Position X="0" Y="-0.90625" Z="0" />
+            <Scale X="0.01" Y="0.01" Z="1" />
+            <Color R="0" G="0" B="0" A="0" />
+        </Sprite>
+        <Sprite Name="FootHalo" X="0" Y="0" W="128" H="128" SizeX="2" SizeY="2" Layer="Devices" Order="1" Translucent="true" OccludesLight="false" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="RadarAntennaMk1_FootHalo" />
+            <Position X="0" Y="-0.5" Z="0" />
+            <Scale X="0.01" Y="0.01" Z="1" />
+            <Color R="0" G="0" B="0" A="0" />
+        </Sprite>
+        <!-- Without this, the game takes the full size of the image. -->
+        <Grids>
+            <Grid X="0" Y="0" />
+        </Grids>
+        <Colliders>
+            <BoxCollider IsTrigger="true">
+                <Offset X="0" Y="-0.4" />
+                <Size X="1.2" Y="1.8" />
+            </BoxCollider>
+        </Colliders>
+        <LightRange Value="0.1" />
+        <LightPower Value="0" />
+        <PhysicsProperties Mass="0.2" Displacement="0" />
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="2">
+            <ThingRef Id="Steel"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="4">
+            <ThingRef Id="SteelScrews"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="5">
+            <ThingRef Id="IronSheets"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="10">
+            <ThingRef Id="CopperWire"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="1">
+            <ThingRef Id="Electronics"/>
+        </ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronCopper" />
+        <Exclude Rule="Devices" />
+        <Placement Rule="OceanOnly" />
+        <Placement Rule="RequiresEdge" />
+        <InteractCells>
+            <Cell X="0" Y="-1" />
+            <Cell X="0" Y="0" />
+        </InteractCells>
+    </Light>
+    <Light Id="RadarAntennaMk2" Tier="2" Category="Device" WorksInWater="true">
+        <RotationMode Value="None" />
+        <BasePowerUsage Value="8" />
+        <DisplayName Value="Radar Antenna Mk II" />
+        <PrefabSummary>Stolen from a warship wreck, this antenna has lost its fire-control role but keeps great beyond-the-horizon capabilities (Field of View x2). Needs to be connected to a crewed Radar Station. Works down to a depth of 50 m.</PrefabSummary>
+        <Sprite Name="Foot" X="0" Y="0" W="512" H="512" SizeX="2" SizeY="2" Layer="Devices" Order="2">
+            <TextureRef Id="RadarAntennaMk2_Foot" />
+            <Position X="0.5" Y="-0.5" Z="0" />
+        </Sprite>
+        <Sprite Name="Head" X="0" Y="6688" W="512" H="304" SizeX="2" SizeY="1.1875" Layer="Devices" Order="3">
+            <TextureRef Id="RadarAntennaMk2_Views" />
+            <Position X="0.5" Y="-0.90625" Z="0" />
+        </Sprite>
+        <Sprite Name="Halo" X="0" Y="1672" W="128" H="76" SizeX="2" SizeY="1.1875" Layer="Devices" Order="1" Translucent="true" OccludesLight="false" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="RadarAntennaMk2_Halo" />
+            <Position X="0.5" Y="-0.90625" Z="0" />
+            <Scale X="0.01" Y="0.01" Z="1" />
+            <Color R="0" G="0" B="0" A="0" />
+        </Sprite>
+        <Sprite Name="FootHalo" X="0" Y="0" W="128" H="128" SizeX="2" SizeY="2" Layer="Devices" Order="1" Translucent="true" OccludesLight="false" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="RadarAntennaMk2_FootHalo" />
+            <Position X="0.5" Y="-0.5" Z="0" />
+            <Scale X="0.01" Y="0.01" Z="1" />
+            <Color R="0" G="0" B="0" A="0" />
+        </Sprite>
+        <Grids>
+            <Grid X="0" Y="0" />
+            <Grid X="1" Y="0" />
+        </Grids>
+        <Colliders>
+            <BoxCollider IsTrigger="true">
+                <Offset X="0.5" Y="-0.4" />
+                <Size X="1.9" Y="1.8" />
+            </BoxCollider>
+        </Colliders>
+        <LightRange Value="0.1" />
+        <LightPower Value="0" />
+        <PhysicsProperties Mass="0.2" Displacement="0" />
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="6">
+            <ThingRef Id="Steel"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="8">
+            <ThingRef Id="SteelScrews"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="5">
+            <ThingRef Id="Alloys"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="10">
+            <ThingRef Id="Wire"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="3">
+            <ThingRef Id="Electronics"/>
+        </ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIron" />
+        <Exclude Rule="Devices" />
+        <Placement Rule="OceanOnly" />
+        <Placement Rule="RequiresEdge" />
+        <InteractCells>
+            <Cell X="0" Y="-1" />
+            <Cell X="0" Y="0" />
+        </InteractCells>
+    </Light>
+    <Light Id="RadarAntennaMk3" Tier="3" Category="Device" WorksInWater="true">
+        <RotationMode Value="None" />
+        <BasePowerUsage Value="12" />
+        <DisplayName Value="Radar Antenna Mk III" />
+        <PrefabSummary>Top of the line, highly valuable, probably illegal somewhere. With this marvel of pre-War technology, nothing is beyond your view (Field of View x3). Needs to be connected to a crewed Radar Station. Works at any depth.</PrefabSummary>
+        <Sprite Name="Foot" X="0" Y="0" W="512" H="512" SizeX="2" SizeY="2" Layer="Devices" Order="2">
+            <TextureRef Id="RadarAntennaMk3_Foot" />
+            <Position X="0.5" Y="-0.5" Z="0" />
+        </Sprite>
+        <Sprite Name="Head" X="0" Y="2448" W="512" H="144" SizeX="2" SizeY="0.5625" Layer="Devices" Order="3">
+            <TextureRef Id="RadarAntennaMk3_Views" />
+            <Position X="0.5" Y="-0.78125" Z="0" />
+        </Sprite>
+        <Sprite Name="Halo" X="0" Y="612" W="128" H="36" SizeX="2" SizeY="0.5625" Layer="Devices" Order="1" Translucent="true" OccludesLight="false" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="RadarAntennaMk3_Halo" />
+            <Position X="0.5" Y="-0.78125" Z="0" />
+            <Scale X="0.01" Y="0.01" Z="1" />
+            <Color R="0" G="0" B="0" A="0" />
+        </Sprite>
+        <Sprite Name="FootHalo" X="0" Y="0" W="128" H="128" SizeX="2" SizeY="2" Layer="Devices" Order="1" Translucent="true" OccludesLight="false" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="RadarAntennaMk3_FootHalo" />
+            <Position X="0.5" Y="-0.5" Z="0" />
+            <Scale X="0.01" Y="0.01" Z="1" />
+            <Color R="0" G="0" B="0" A="0" />
+        </Sprite>
+        <Grids>
+            <Grid X="0" Y="0" />
+            <Grid X="1" Y="0" />
+        </Grids>
+        <Colliders>
+            <BoxCollider IsTrigger="true">
+                <Offset X="0.5" Y="-0.25" />
+                <Size X="1.9" Y="1.5" />
+            </BoxCollider>
+        </Colliders>
+        <LightRange Value="0.1" />
+        <LightPower Value="0" />
+        <PhysicsProperties Mass="0.2" Displacement="0" />
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="6">
+            <ThingRef Id="Steel"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="8">
+            <ThingRef Id="SteelScrews"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="3">
+            <ThingRef Id="AdvancedAlloys"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="5">
+            <ThingRef Id="Electronics"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="2">
+            <ThingRef Id="Computer"/>
+        </ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronNickel" />
+        <Exclude Rule="Devices" />
+        <Placement Rule="OceanOnly" />
+        <Placement Rule="RequiresEdge" />
+        <InteractCells>
+            <Cell X="0" Y="-1" />
+            <Cell X="0" Y="0" />
+        </InteractCells>
+    </Light>
+</Defs>

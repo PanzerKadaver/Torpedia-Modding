@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <Texture Id="SonarDomeMk1_Dif" Path="Textures/SonarDomeMk1.png" />
+    <Texture Id="SonarDomeMk1_Glow" Path="Textures/SonarDomeMk1_Glow.png" />
+    <Texture Id="SonarDomeMk2_Dif" Path="Textures/SonarDomeMk2.png" />
+    <Texture Id="SonarDomeMk2_Glow" Path="Textures/SonarDomeMk2_Glow.png" />
+    <Texture Id="SonarDomeMk3_Dif" Path="Textures/SonarDomeMk3.png" />
+    <Texture Id="SonarDomeMk3_Glow" Path="Textures/SonarDomeMk3_Glow.png" />
+    <Texture Id="SonarDomeMk4_Dif" Path="Textures/SonarDomeMk4.png" />
+    <Texture Id="SonarDomeMk4_Glow" Path="Textures/SonarDomeMk4_Glow.png" />
+    <Texture Id="MagnetronDomeMk1_Dif" Path="Textures/MagnetronDomeMk1.png" />
+    <Texture Id="MagnetronDomeMk1_Glow" Path="Textures/MagnetronDomeMk1_Glow.png" />
+    <Texture Id="MagnetronDomeMk2_Dif" Path="Textures/MagnetronDomeMk2.png" />
+    <Texture Id="MagnetronDomeMk2_Glow" Path="Textures/MagnetronDomeMk2_Glow.png" />
+    <Texture Id="MagnetronDomeMk3_Dif" Path="Textures/MagnetronDomeMk3.png" />
+    <Texture Id="MagnetronDomeMk3_Glow" Path="Textures/MagnetronDomeMk3_Glow.png" />
+    <Texture Id="MagnetronDomeMk4_Dif" Path="Textures/MagnetronDomeMk4.png" />
+    <Texture Id="MagnetronDomeMk4_Glow" Path="Textures/MagnetronDomeMk4_Glow.png" />
+
+    <!-- Hung as the underwater light, diagonally in a hull corner: the code refuses any other place.
+         Each opens a quarter of the sonar's screen, up to 100 m per mark.
+         The Glow layer holds the lamps: the code shows it while the dome works. -->
+    <Light Id="SonarDomeMk1" Tier="1" Category="Device" WorksInWater="true">
+        <RotationMode Value="EighthTurn" />
+        <BasePowerUsage Value="1" />
+        <DisplayName Value="Sonar Dome Mk I" />
+        <PrefabSummary>A hydrophone blister cut from a wartime patrol boat, still crusted with barnacles (Range 100 m). Mounts on an outside hull corner and listens in the quarter it faces.</PrefabSummary>
+        <Sprite W="256" H="256" SizeX="1" SizeY="1" Layer="Devices" Order="2">
+            <TextureRef Id="SonarDomeMk1_Dif" />
+        </Sprite>
+        <Sprite Name="Glow" W="256" H="256" SizeX="1" SizeY="1" Layer="Devices" Order="3" OccludesLight="false" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="SonarDomeMk1_Glow" />
+        </Sprite>
+        <Colliders>
+            <BoxCollider IsTrigger="true">
+                <Offset X="0" Y="0.18" />
+                <Size X="0.7" Y="0.64" />
+            </BoxCollider>
+        </Colliders>
+        <LightRange Value="3" />
+        <LightPower Value="0.4" />
+        <LightFalloff Value="0.2" />
+        <LightColor R="0.3" G="1" B="0.65" A="1" />
+        <Cone DirDeg="-90" InnerDeg="30" OuterDeg="80" Dust="0" Width="0.4" Forward="-0.02" />
+        <PhysicsProperties Mass="0.2" Displacement="0" />
+        <Flammability CanBurn="true" Combustibility="0.1" AutoExtinguish="0.1" DamagePerTick="0.01"/>
+        <ResourceRequirement Quantity="3">
+            <ThingRef Id="IronSheets"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="2">
+            <ThingRef Id="CopperWire"/>
+        </ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronCopper" />
+        <Exclude Rule="Devices" />
+        <Placement Rule="OceanOnly" />
+        <Placement Rule="RequiresEdge" />
+        <InteractCells>
+            <Cell X="0" Y="-1" />
+            <Cell X="0" Y="0" />
+        </InteractCells>
+    </Light>
+    <Light Id="SonarDomeMk2" Tier="2" Category="Device" WorksInWater="true">
+        <RotationMode Value="EighthTurn" />
+        <BasePowerUsage Value="2" />
+        <DisplayName Value="Sonar Dome Mk II" />
+        <PrefabSummary>An escort's sonar dome, its transducers rewound by some patient engineer since the War (Range 200 m). Mounts on an outside hull corner and listens in the quarter it faces.</PrefabSummary>
+        <Sprite W="256" H="256" SizeX="1" SizeY="1" Layer="Devices" Order="2">
+            <TextureRef Id="SonarDomeMk2_Dif" />
+        </Sprite>
+        <Sprite Name="Glow" W="256" H="256" SizeX="1" SizeY="1" Layer="Devices" Order="3" OccludesLight="false" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="SonarDomeMk2_Glow" />
+        </Sprite>
+        <Colliders>
+            <BoxCollider IsTrigger="true">
+                <Offset X="0" Y="0.18" />
+                <Size X="0.7" Y="0.64" />
+            </BoxCollider>
+        </Colliders>
+        <LightRange Value="3" />
+        <LightPower Value="0.4" />
+        <LightFalloff Value="0.2" />
+        <LightColor R="0.3" G="1" B="0.65" A="1" />
+        <Cone DirDeg="-90" InnerDeg="30" OuterDeg="80" Dust="0" Width="0.4" Forward="-0.02" />
+        <PhysicsProperties Mass="0.2" Displacement="0" />
+        <Flammability CanBurn="true" Combustibility="0.1" AutoExtinguish="0.1" DamagePerTick="0.01"/>
+        <ResourceRequirement Quantity="2">
+            <ThingRef Id="Steel"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="1">
+            <ThingRef Id="Glass"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="2">
+            <ThingRef Id="SteelScrews"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="2">
+            <ThingRef Id="Wire"/>
+        </ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronSilica" />
+        <Exclude Rule="Devices" />
+        <Placement Rule="OceanOnly" />
+        <Placement Rule="RequiresEdge" />
+        <InteractCells>
+            <Cell X="0" Y="-1" />
+            <Cell X="0" Y="0" />
+        </InteractCells>
+    </Light>
+    <Light Id="SonarDomeMk3" Tier="3" Category="Device" WorksInWater="true">
+        <RotationMode Value="EighthTurn" />
+        <BasePowerUsage Value="4" />
+        <DisplayName Value="Sonar Dome Mk III" />
+        <PrefabSummary>Pulled from the keel of a sunken destroyer, this dome once tracked submarines across whole battle lines (Range 300 m). Mounts on an outside hull corner and listens in the quarter it faces.</PrefabSummary>
+        <Sprite W="256" H="256" SizeX="1" SizeY="1" Layer="Devices" Order="2">
+            <TextureRef Id="SonarDomeMk3_Dif" />
+        </Sprite>
+        <Sprite Name="Glow" W="256" H="256" SizeX="1" SizeY="1" Layer="Devices" Order="3" OccludesLight="false" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="SonarDomeMk3_Glow" />
+        </Sprite>
+        <Colliders>
+            <BoxCollider IsTrigger="true">
+                <Offset X="0" Y="0.18" />
+                <Size X="0.7" Y="0.64" />
+            </BoxCollider>
+        </Colliders>
+        <LightRange Value="3" />
+        <LightPower Value="0.4" />
+        <LightFalloff Value="0.2" />
+        <LightColor R="0.3" G="1" B="0.65" A="1" />
+        <Cone DirDeg="-90" InnerDeg="30" OuterDeg="80" Dust="0" Width="0.4" Forward="-0.02" />
+        <PhysicsProperties Mass="0.2" Displacement="0" />
+        <Flammability CanBurn="true" Combustibility="0.1" AutoExtinguish="0.1" DamagePerTick="0.01"/>
+        <ResourceRequirement Quantity="3">
+            <ThingRef Id="Alloys"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="2">
+            <ThingRef Id="Glass"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="2">
+            <ThingRef Id="SteelScrews"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="3">
+            <ThingRef Id="Wire"/>
+        </ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronSilica" />
+        <Exclude Rule="Devices" />
+        <Placement Rule="OceanOnly" />
+        <Placement Rule="RequiresEdge" />
+        <InteractCells>
+            <Cell X="0" Y="-1" />
+            <Cell X="0" Y="0" />
+        </InteractCells>
+    </Light>
+    <Light Id="SonarDomeMk4" Tier="4" Category="Device" WorksInWater="true">
+        <RotationMode Value="EighthTurn" />
+        <BasePowerUsage Value="8" />
+        <DisplayName Value="Sonar Dome Mk IV" />
+        <PrefabSummary>A capital ship's sonar array, the kind that decided the War's greatest hunts in the Midnight Zone (Range 400 m). Mounts on an outside hull corner and listens in the quarter it faces.</PrefabSummary>
+        <Sprite W="256" H="256" SizeX="1" SizeY="1" Layer="Devices" Order="2">
+            <TextureRef Id="SonarDomeMk4_Dif" />
+        </Sprite>
+        <Sprite Name="Glow" W="256" H="256" SizeX="1" SizeY="1" Layer="Devices" Order="3" OccludesLight="false" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="SonarDomeMk4_Glow" />
+        </Sprite>
+        <Colliders>
+            <BoxCollider IsTrigger="true">
+                <Offset X="0" Y="0.18" />
+                <Size X="0.7" Y="0.64" />
+            </BoxCollider>
+        </Colliders>
+        <LightRange Value="3" />
+        <LightPower Value="0.4" />
+        <LightFalloff Value="0.2" />
+        <LightColor R="0.3" G="1" B="0.65" A="1" />
+        <Cone DirDeg="-90" InnerDeg="30" OuterDeg="80" Dust="0" Width="0.4" Forward="-0.02" />
+        <PhysicsProperties Mass="0.2" Displacement="0" />
+        <Flammability CanBurn="true" Combustibility="0.1" AutoExtinguish="0.1" DamagePerTick="0.01"/>
+        <ResourceRequirement Quantity="3">
+            <ThingRef Id="AdvancedAlloys"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="2">
+            <ThingRef Id="Titanium"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="2">
+            <ThingRef Id="Glass"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="4">
+            <ThingRef Id="Wire"/>
+        </ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronSilica" />
+        <Exclude Rule="Devices" />
+        <Placement Rule="OceanOnly" />
+        <Placement Rule="RequiresEdge" />
+        <InteractCells>
+            <Cell X="0" Y="-1" />
+            <Cell X="0" Y="0" />
+        </InteractCells>
+    </Light>
+    <Light Id="MagnetronDomeMk1" Tier="1" Category="Device" WorksInWater="true">
+        <RotationMode Value="EighthTurn" />
+        <BasePowerUsage Value="2" />
+        <DisplayName Value="Magnetron Dome Mk I" />
+        <PrefabSummary>A mine-hunting coil from the War, built to sense the steel of a hidden mine; ore is just as easy to find (Range 100 m). Mounts on an outside hull corner, and sees only as far as the Sonar Dome of the same quarter.</PrefabSummary>
+        <Sprite W="256" H="256" SizeX="1" SizeY="1" Layer="Devices" Order="2">
+            <TextureRef Id="MagnetronDomeMk1_Dif" />
+        </Sprite>
+        <Sprite Name="Glow" W="256" H="256" SizeX="1" SizeY="1" Layer="Devices" Order="3" OccludesLight="false" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="MagnetronDomeMk1_Glow" />
+        </Sprite>
+        <Colliders>
+            <BoxCollider IsTrigger="true">
+                <Offset X="0" Y="0.18" />
+                <Size X="0.7" Y="0.64" />
+            </BoxCollider>
+        </Colliders>
+        <LightRange Value="3" />
+        <LightPower Value="0.4" />
+        <LightFalloff Value="0.2" />
+        <LightColor R="1" G="0.65" B="0.2" A="1" />
+        <Cone DirDeg="-90" InnerDeg="30" OuterDeg="80" Dust="0" Width="0.4" Forward="-0.02" />
+        <PhysicsProperties Mass="0.2" Displacement="0" />
+        <Flammability CanBurn="true" Combustibility="0.1" AutoExtinguish="0.1" DamagePerTick="0.01"/>
+        <ResourceRequirement Quantity="3">
+            <ThingRef Id="IronSheets"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="3">
+            <ThingRef Id="CopperWire"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="1">
+            <ThingRef Id="Glass"/>
+        </ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronCopper" />
+        <Exclude Rule="Devices" />
+        <Placement Rule="OceanOnly" />
+        <Placement Rule="RequiresEdge" />
+        <InteractCells>
+            <Cell X="0" Y="-1" />
+            <Cell X="0" Y="0" />
+        </InteractCells>
+    </Light>
+    <Light Id="MagnetronDomeMk2" Tier="2" Category="Device" WorksInWater="true">
+        <RotationMode Value="EighthTurn" />
+        <BasePowerUsage Value="4" />
+        <DisplayName Value="Magnetron Dome Mk II" />
+        <PrefabSummary>A sub-hunter's magnetic anomaly detector, recalibrated from hulls to veins (Range 200 m). Mounts on an outside hull corner, and sees only as far as the Sonar Dome of the same quarter.</PrefabSummary>
+        <Sprite W="256" H="256" SizeX="1" SizeY="1" Layer="Devices" Order="2">
+            <TextureRef Id="MagnetronDomeMk2_Dif" />
+        </Sprite>
+        <Sprite Name="Glow" W="256" H="256" SizeX="1" SizeY="1" Layer="Devices" Order="3" OccludesLight="false" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="MagnetronDomeMk2_Glow" />
+        </Sprite>
+        <Colliders>
+            <BoxCollider IsTrigger="true">
+                <Offset X="0" Y="0.18" />
+                <Size X="0.7" Y="0.64" />
+            </BoxCollider>
+        </Colliders>
+        <LightRange Value="3" />
+        <LightPower Value="0.4" />
+        <LightFalloff Value="0.2" />
+        <LightColor R="1" G="0.65" B="0.2" A="1" />
+        <Cone DirDeg="-90" InnerDeg="30" OuterDeg="80" Dust="0" Width="0.4" Forward="-0.02" />
+        <PhysicsProperties Mass="0.2" Displacement="0" />
+        <Flammability CanBurn="true" Combustibility="0.1" AutoExtinguish="0.1" DamagePerTick="0.01"/>
+        <ResourceRequirement Quantity="3">
+            <ThingRef Id="Steel"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="2">
+            <ThingRef Id="Glass"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="2">
+            <ThingRef Id="SteelScrews"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="3">
+            <ThingRef Id="Wire"/>
+        </ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronSilica" />
+        <Exclude Rule="Devices" />
+        <Placement Rule="OceanOnly" />
+        <Placement Rule="RequiresEdge" />
+        <InteractCells>
+            <Cell X="0" Y="-1" />
+            <Cell X="0" Y="0" />
+        </InteractCells>
+    </Light>
+    <Light Id="MagnetronDomeMk3" Tier="3" Category="Device" WorksInWater="true">
+        <RotationMode Value="EighthTurn" />
+        <BasePowerUsage Value="8" />
+        <DisplayName Value="Magnetron Dome Mk III" />
+        <PrefabSummary>A fleet-grade magnetron that once picked out submarines lying still on the seabed (Range 300 m). Mounts on an outside hull corner, and sees only as far as the Sonar Dome of the same quarter.</PrefabSummary>
+        <Sprite W="256" H="256" SizeX="1" SizeY="1" Layer="Devices" Order="2">
+            <TextureRef Id="MagnetronDomeMk3_Dif" />
+        </Sprite>
+        <Sprite Name="Glow" W="256" H="256" SizeX="1" SizeY="1" Layer="Devices" Order="3" OccludesLight="false" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="MagnetronDomeMk3_Glow" />
+        </Sprite>
+        <Colliders>
+            <BoxCollider IsTrigger="true">
+                <Offset X="0" Y="0.18" />
+                <Size X="0.7" Y="0.64" />
+            </BoxCollider>
+        </Colliders>
+        <LightRange Value="3" />
+        <LightPower Value="0.4" />
+        <LightFalloff Value="0.2" />
+        <LightColor R="1" G="0.65" B="0.2" A="1" />
+        <Cone DirDeg="-90" InnerDeg="30" OuterDeg="80" Dust="0" Width="0.4" Forward="-0.02" />
+        <PhysicsProperties Mass="0.2" Displacement="0" />
+        <Flammability CanBurn="true" Combustibility="0.1" AutoExtinguish="0.1" DamagePerTick="0.01"/>
+        <ResourceRequirement Quantity="4">
+            <ThingRef Id="Alloys"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="2">
+            <ThingRef Id="Glass"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="2">
+            <ThingRef Id="SteelScrews"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="4">
+            <ThingRef Id="Wire"/>
+        </ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronSilica" />
+        <Exclude Rule="Devices" />
+        <Placement Rule="OceanOnly" />
+        <Placement Rule="RequiresEdge" />
+        <InteractCells>
+            <Cell X="0" Y="-1" />
+            <Cell X="0" Y="0" />
+        </InteractCells>
+    </Light>
+    <Light Id="MagnetronDomeMk4" Tier="4" Category="Device" WorksInWater="true">
+        <RotationMode Value="EighthTurn" />
+        <BasePowerUsage Value="16" />
+        <DisplayName Value="Magnetron Dome Mk IV" />
+        <PrefabSummary>Built in the War's last years to find the Depth-Raiders hiding inside the rock itself (Range 400 m). Mounts on an outside hull corner, and sees only as far as the Sonar Dome of the same quarter.</PrefabSummary>
+        <Sprite W="256" H="256" SizeX="1" SizeY="1" Layer="Devices" Order="2">
+            <TextureRef Id="MagnetronDomeMk4_Dif" />
+        </Sprite>
+        <Sprite Name="Glow" W="256" H="256" SizeX="1" SizeY="1" Layer="Devices" Order="3" OccludesLight="false" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="MagnetronDomeMk4_Glow" />
+        </Sprite>
+        <Colliders>
+            <BoxCollider IsTrigger="true">
+                <Offset X="0" Y="0.18" />
+                <Size X="0.7" Y="0.64" />
+            </BoxCollider>
+        </Colliders>
+        <LightRange Value="3" />
+        <LightPower Value="0.4" />
+        <LightFalloff Value="0.2" />
+        <LightColor R="1" G="0.65" B="0.2" A="1" />
+        <Cone DirDeg="-90" InnerDeg="30" OuterDeg="80" Dust="0" Width="0.4" Forward="-0.02" />
+        <PhysicsProperties Mass="0.2" Displacement="0" />
+        <Flammability CanBurn="true" Combustibility="0.1" AutoExtinguish="0.1" DamagePerTick="0.01"/>
+        <ResourceRequirement Quantity="4">
+            <ThingRef Id="AdvancedAlloys"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="3">
+            <ThingRef Id="Titanium"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="3">
+            <ThingRef Id="Glass"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="6">
+            <ThingRef Id="Wire"/>
+        </ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronSilica" />
+        <Exclude Rule="Devices" />
+        <Placement Rule="OceanOnly" />
+        <Placement Rule="RequiresEdge" />
+        <InteractCells>
+            <Cell X="0" Y="-1" />
+            <Cell X="0" Y="0" />
+        </InteractCells>
+    </Light>
+</Defs>

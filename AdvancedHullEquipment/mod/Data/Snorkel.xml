@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <Texture Id="SnorkelMk2_Base" Path="Textures/SnorkelMk2_Base.png" />
+    <Texture Id="SnorkelMk2_Stage1" Path="Textures/SnorkelMk2_Stage1.png" />
+    <Texture Id="SnorkelMk2_Stage2" Path="Textures/SnorkelMk2_Stage2.png" />
+    <Texture Id="SnorkelMk2_Stage3" Path="Textures/SnorkelMk2_Stage3.png" />
+    <Texture Id="SnorkelMk2_Head" Path="Textures/SnorkelMk2_Head.png" />
+    <Texture Id="SnorkelMk2_Pipe" Path="Textures/SnorkelMk2_Pipe.png" />
+    <Texture Id="SnorkelMk2_Linked" Path="Textures/SnorkelMk2_Linked.png" />
+    <Texture Id="SnorkelMk2_LinkedIn" Path="Textures/SnorkelMk2_LinkedIn.png" />
+    <Texture Id="SnorkelMk2_LinkedOut" Path="Textures/SnorkelMk2_LinkedOut.png" />
+    <Texture Id="SnorkelMk3_Base" Path="Textures/SnorkelMk3_Base.png" />
+    <Texture Id="SnorkelMk3_Stage1" Path="Textures/SnorkelMk3_Stage1.png" />
+    <Texture Id="SnorkelMk3_Stage2" Path="Textures/SnorkelMk3_Stage2.png" />
+    <Texture Id="SnorkelMk3_Stage3" Path="Textures/SnorkelMk3_Stage3.png" />
+    <Texture Id="SnorkelMk3_Head" Path="Textures/SnorkelMk3_Head.png" />
+    <Texture Id="SnorkelMk3_BaseGlow" Path="Textures/SnorkelMk3_BaseGlow.png" />
+    <Texture Id="SnorkelMk3_HeadGlow" Path="Textures/SnorkelMk3_HeadGlow.png" />
+
+    <!-- On top of the hull, foot down (the code sets the way it stands). The pieces are drawn folded:
+         the code slides the tubes and the head. -->
+    <Light Id="SnorkelMk2" Tier="2" Category="Device" WorksInWater="true">
+        <RotationMode Value="HorizontalRotate180" />
+        <BasePowerUsage Value="1" />
+        <DisplayName Value="Snorkel Mk II" />
+        <PrefabSummary>Salvaged from the rusting hulks of the old War's diesel boats, this telescopic mast rises by itself to breathe for your generators while you run just below the waves. Will not work deeper than its mast can reach.</PrefabSummary>
+        <Sprite Name="Base" W="512" H="256" SizeX="2" SizeY="1" Layer="Devices" Order="7">
+            <TextureRef Id="SnorkelMk2_Base" />
+            <Position X="0.5" Y="0" Z="0" />
+        </Sprite>
+        <Sprite Name="Stage1" W="512" H="378" SizeX="2" SizeY="1.4765625" Layer="Devices" Order="5">
+            <TextureRef Id="SnorkelMk2_Stage1" />
+            <Position X="0.5" Y="-0.086" Z="0" />
+            <Scale X="1" Y="0.1" Z="1" />
+        </Sprite>
+        <Sprite Name="Stage2" W="512" H="378" SizeX="2" SizeY="1.4765625" Layer="Devices" Order="4">
+            <TextureRef Id="SnorkelMk2_Stage2" />
+            <Position X="0.5" Y="-0.086" Z="0" />
+            <Scale X="1" Y="0.1" Z="1" />
+        </Sprite>
+        <Sprite Name="Stage3" W="512" H="378" SizeX="2" SizeY="1.4765625" Layer="Devices" Order="3">
+            <TextureRef Id="SnorkelMk2_Stage3" />
+            <Position X="0.5" Y="-0.086" Z="0" />
+            <Scale X="1" Y="0.1" Z="1" />
+        </Sprite>
+        <Sprite Name="Head" W="512" H="336" SizeX="2" SizeY="1.3125" Layer="Devices" Order="6">
+            <TextureRef Id="SnorkelMk2_Head" />
+            <Position X="0.5" Y="-0.25" Z="0" />
+        </Sprite>
+        <!-- As the game's pipes: behind the hull, and in front of everything in the view of the pipes. -->
+        <Sprite Name="Pipe" W="256" H="256" SizeX="1" SizeY="1" Layer="Network" Order="20">
+            <TextureRef Id="SnorkelMk2_Pipe" />
+            <Position X="1" Y="1" Z="0" />
+        </Sprite>
+        <!-- Small and hidden under the one before: the code shows the one of the joint, below, towards the other block or outwards. -->
+        <Sprite Name="Linked" W="256" H="256" SizeX="1" SizeY="1" Layer="Network" Order="19">
+            <TextureRef Id="SnorkelMk2_Linked" />
+            <Position X="1" Y="1" Z="0" />
+            <Scale X="0.1" Y="0.1" Z="1" />
+        </Sprite>
+        <Sprite Name="LinkedIn" W="256" H="256" SizeX="1" SizeY="1" Layer="Network" Order="19">
+            <TextureRef Id="SnorkelMk2_LinkedIn" />
+            <Position X="1" Y="1" Z="0" />
+            <Scale X="0.1" Y="0.1" Z="1" />
+        </Sprite>
+        <Sprite Name="LinkedOut" W="256" H="256" SizeX="1" SizeY="1" Layer="Network" Order="19">
+            <TextureRef Id="SnorkelMk2_LinkedOut" />
+            <Position X="1" Y="1" Z="0" />
+            <Scale X="0.1" Y="0.1" Z="1" />
+        </Sprite>
+        <!-- Two cells above the hull, two hull blocks. -->
+        <Grids>
+            <Grid X="0" Y="0" />
+            <Grid X="1" Y="0" />
+            <Grid X="0" Y="1" />
+            <Grid X="1" Y="1" />
+        </Grids>
+        <Colliders>
+            <BoxCollider IsTrigger="true">
+                <Offset X="0.5" Y="0.1" />
+                <Size X="1.8" Y="0.8" />
+            </BoxCollider>
+        </Colliders>
+        <LightRange Value="0.1" />
+        <LightPower Value="0" />
+        <PhysicsProperties Mass="0.5" Displacement="0" />
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="5">
+            <ThingRef Id="Steel"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="4">
+            <ThingRef Id="SteelScrews"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="4">
+            <ThingRef Id="Wire"/>
+        </ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIron" />
+        <Exclude Rule="Devices" />
+        <Placement Rule="OceanOnly" />
+        <Placement Rule="UseBlocked" />
+        <InteractCells>
+            <Cell X="0" Y="-1" />
+            <Cell X="0" Y="0" />
+        </InteractCells>
+    </Light>
+
+    <!-- The same mast; the membrane lets the exhaust out under water, at half power (code: SnorkelRules.Breath). -->
+    <Light Id="SnorkelMk3" Tier="3" Category="Device" WorksInWater="true">
+        <RotationMode Value="HorizontalRotate180" />
+        <BasePowerUsage Value="2" />
+        <DisplayName Value="Osmotic Snorkel Mk III" />
+        <PrefabSummary>One of the War's last secrets: an osmotic membrane that let the infamous Depth-Raiders run their engines deep beneath the fleets hunting them. When the mast can no longer reach the surface, the exhaust seeps out through it, at any depth (Generators at half power when submerged). An Osmotic Regulator gives them their power back with depth.</PrefabSummary>
+        <Sprite Name="Base" W="512" H="256" SizeX="2" SizeY="1" Layer="Devices" Order="7">
+            <TextureRef Id="SnorkelMk3_Base" />
+            <Position X="0.5" Y="0" Z="0" />
+        </Sprite>
+        <Sprite Name="Stage1" W="512" H="378" SizeX="2" SizeY="1.4765625" Layer="Devices" Order="5">
+            <TextureRef Id="SnorkelMk3_Stage1" />
+            <Position X="0.5" Y="-0.086" Z="0" />
+            <Scale X="1" Y="0.1" Z="1" />
+        </Sprite>
+        <Sprite Name="Stage2" W="512" H="378" SizeX="2" SizeY="1.4765625" Layer="Devices" Order="4">
+            <TextureRef Id="SnorkelMk3_Stage2" />
+            <Position X="0.5" Y="-0.086" Z="0" />
+            <Scale X="1" Y="0.1" Z="1" />
+        </Sprite>
+        <Sprite Name="Stage3" W="512" H="378" SizeX="2" SizeY="1.4765625" Layer="Devices" Order="3">
+            <TextureRef Id="SnorkelMk3_Stage3" />
+            <Position X="0.5" Y="-0.086" Z="0" />
+            <Scale X="1" Y="0.1" Z="1" />
+        </Sprite>
+        <Sprite Name="Head" W="512" H="336" SizeX="2" SizeY="1.3125" Layer="Devices" Order="6">
+            <TextureRef Id="SnorkelMk3_Head" />
+            <Position X="0.5" Y="-0.25" Z="0" />
+        </Sprite>
+        <!-- The membranes, lit in osmotic mode (code: Mast.ShowMembranes). As small as a point at rest, without the light around once open. -->
+        <Sprite Name="BaseGlow" W="512" H="256" SizeX="2" SizeY="1" Layer="Devices" Order="8" OccludesLight="false" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="SnorkelMk3_BaseGlow" />
+            <Position X="0.5" Y="0" Z="0" />
+            <Scale X="0.01" Y="0.01" Z="1" />
+        </Sprite>
+        <Sprite Name="HeadGlow" W="512" H="336" SizeX="2" SizeY="1.3125" Layer="Devices" Order="8" OccludesLight="false" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="SnorkelMk3_HeadGlow" />
+            <Position X="0.5" Y="-0.25" Z="0" />
+            <Scale X="0.01" Y="0.01" Z="1" />
+        </Sprite>
+        <!-- As the game's pipes: behind the hull, and in front of everything in the view of the pipes. -->
+        <Sprite Name="Pipe" W="256" H="256" SizeX="1" SizeY="1" Layer="Network" Order="20">
+            <TextureRef Id="SnorkelMk2_Pipe" />
+            <Position X="1" Y="1" Z="0" />
+        </Sprite>
+        <!-- Small and hidden under the one before: the code shows the one of the joint, below, towards the other block or outwards. -->
+        <Sprite Name="Linked" W="256" H="256" SizeX="1" SizeY="1" Layer="Network" Order="19">
+            <TextureRef Id="SnorkelMk2_Linked" />
+            <Position X="1" Y="1" Z="0" />
+            <Scale X="0.1" Y="0.1" Z="1" />
+        </Sprite>
+        <Sprite Name="LinkedIn" W="256" H="256" SizeX="1" SizeY="1" Layer="Network" Order="19">
+            <TextureRef Id="SnorkelMk2_LinkedIn" />
+            <Position X="1" Y="1" Z="0" />
+            <Scale X="0.1" Y="0.1" Z="1" />
+        </Sprite>
+        <Sprite Name="LinkedOut" W="256" H="256" SizeX="1" SizeY="1" Layer="Network" Order="19">
+            <TextureRef Id="SnorkelMk2_LinkedOut" />
+            <Position X="1" Y="1" Z="0" />
+            <Scale X="0.1" Y="0.1" Z="1" />
+        </Sprite>
+        <!-- Two cells above the hull, two hull blocks. -->
+        <Grids>
+            <Grid X="0" Y="0" />
+            <Grid X="1" Y="0" />
+            <Grid X="0" Y="1" />
+            <Grid X="1" Y="1" />
+        </Grids>
+        <Colliders>
+            <BoxCollider IsTrigger="true">
+                <Offset X="0.5" Y="0.1" />
+                <Size X="1.8" Y="0.8" />
+            </BoxCollider>
+        </Colliders>
+        <LightRange Value="0.1" />
+        <LightPower Value="0" />
+        <PhysicsProperties Mass="0.5" Displacement="0" />
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="6">
+            <ThingRef Id="Steel"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="6">
+            <ThingRef Id="SteelScrews"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="3">
+            <ThingRef Id="AdvancedAlloys"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="3">
+            <ThingRef Id="Electronics"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="5">
+            <ThingRef Id="Wire"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="1">
+            <ThingRef Id="Computer"/>
+        </ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronNickel" />
+        <Exclude Rule="Devices" />
+        <Placement Rule="OceanOnly" />
+        <Placement Rule="UseBlocked" />
+        <InteractCells>
+            <Cell X="0" Y="-1" />
+            <Cell X="0" Y="0" />
+        </InteractCells>
+    </Light>
+</Defs>

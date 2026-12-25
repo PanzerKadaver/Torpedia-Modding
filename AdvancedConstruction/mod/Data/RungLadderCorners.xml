@@ -1,0 +1,9 @@
+<Defs>
+    <!-- A Rung Ladder on a Hull Corner: only one rung fits on the plate of the corner, cut short at its slanted edge.
+         One picture for each side that a corner can be open on (BR = open at the bottom right, plate at the top left). The code chooses.
+         Made from the game's HullLadder.png. -->
+    <Texture Id="AdvancedConstruction.HullLadderCornerBR_Dif" Path="Textures/HullLadderCornerBR.png" />
+    <Texture Id="AdvancedConstruction.HullLadderCornerBL_Dif" Path="Textures/HullLadderCornerBL.png" />
+    <Texture Id="AdvancedConstruction.HullLadderCornerTL_Dif" Path="Textures/HullLadderCornerTL.png" />
+    <Texture Id="AdvancedConstruction.HullLadderCornerTR_Dif" Path="Textures/HullLadderCornerTR.png" />
+</Defs>

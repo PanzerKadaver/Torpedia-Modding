@@ -4,6 +4,7 @@ Mods for the game Torpedia.
 
 | Mod | What it does | Needs |
 |---|---|---|
+| [Advanced Construction](AdvancedConstruction/README.md) | Walls with their beams built in, in four materials, that share the pressure of a room, their portholes, and ladders on hull corners. | |
 | [Advanced Hull Equipment](AdvancedHullEquipment/README.md) | New equipment for the hull : sonar and magnetron domes, radar antennas, snorkels, and the consoles that work with them, such as ore scanners. | Mod Persistent Data |
 | [Large Sonar](LargeSonar/README.md) | Makes the sonar dial larger, with buttons to choose its size, from x1 to x2.5. | Mod Persistent Data |
 | [Mod Persistent Data](ModPersistentData/README.md) | Lets other mods keep their data in each saved game. For modders, there is a [guide](ModPersistentData/MODDING.md). | |

@@ -1,0 +1,10 @@
+id = "advanced-construction"
+name = "Advanced Construction"
+version = "1.18.2"
+author = "PanzerKadaver"
+description = "Reinforced Walls in Wood, Metal, Alloy and Titanium, with their beams built in: they share the pressure of a room, take part of the load of the hull around it, and go behind doors, hatches, airlocks and hull corners too. Reinforced Portholes, in three shapes. Rung Ladders fit on hull corners, and the crew can step off their side at the top and the bottom. A hull corner that takes the place of another keeps the wall behind it. Requires TorpediaML (code mod)."
+assets = [
+"Data/StartTheGameWithTorpediaML.xml",
+"Data/RungLadderCorners.xml",
+"Data/ReinforcedWalls.xml",
+]

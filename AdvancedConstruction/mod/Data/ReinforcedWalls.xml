@@ -1,0 +1,442 @@
+<Defs>
+    <!-- Reinforced Wall: a wall and its beams in one piece. For the game it is a beam, which carries the pressure, with a wall behind that
+         the game puts there by itself (the Wall tag). That wall is free and goes with the piece: the cost is that of the wall and of the beam.
+         MaxPressure: half that of hull of the same material, to give way soon after it.
+         Mass: 2 x the wall + 1.5 x the beam of the same material, all on the piece: the game does not weigh walls.
+         Pictures: Cross is never shown, the game puts there the colour of the Pressure and Hull Damage views; the code places the others,
+         to suit the surface covered (WallDrawing.cs).
+         The three ids go together (WallKind.cs): the piece, then the same with Backing and with Corner. -->
+    <Texture Id="AdvancedConstruction.ReinforcedWoodWallShade_Dif" Path="Textures/ReinforcedWoodWallShade.png" />
+    <Texture Id="AdvancedConstruction.ReinforcedMetalWallShade_Dif" Path="Textures/ReinforcedMetalWallShade.png" />
+    <Texture Id="AdvancedConstruction.ReinforcedAlloyWallShade_Dif" Path="Textures/ReinforcedAlloyWallShade.png" />
+    <Texture Id="AdvancedConstruction.ReinforcedTitaniumWallShade_Dif" Path="Textures/ReinforcedTitaniumWallShade.png" />
+    <Texture Id="AdvancedConstruction.ReinforcedMetalWallBar_Dif" Path="Textures/ReinforcedMetalWallBar.png" />
+    <Texture Id="AdvancedConstruction.ReinforcedMetalWallRib_Dif" Path="Textures/ReinforcedMetalWallRib.png" />
+    <Texture Id="AdvancedConstruction.ReinforcedWoodWallBar_Dif" Path="Textures/ReinforcedWoodWallBar.png" />
+    <Texture Id="AdvancedConstruction.ReinforcedWoodWallRib_Dif" Path="Textures/ReinforcedWoodWallRib.png" />
+    <Texture Id="AdvancedConstruction.ReinforcedWoodWallPortholes_Dif" Path="Textures/ReinforcedWoodWallPortholes.png" />
+    <Texture Id="AdvancedConstruction.ReinforcedAlloyWallBar_Dif" Path="Textures/ReinforcedAlloyWallBar.png" />
+    <Texture Id="AdvancedConstruction.ReinforcedAlloyWallRib_Dif" Path="Textures/ReinforcedAlloyWallRib.png" />
+    <Texture Id="AdvancedConstruction.ReinforcedAlloyWallPortholes_Dif" Path="Textures/ReinforcedAlloyWallPortholes.png" />
+    <Texture Id="AdvancedConstruction.ReinforcedTitaniumWallBar_Dif" Path="Textures/ReinforcedTitaniumWallBar.png" />
+    <Texture Id="AdvancedConstruction.ReinforcedTitaniumWallRib_Dif" Path="Textures/ReinforcedTitaniumWallRib.png" />
+    <Texture Id="AdvancedConstruction.ReinforcedTitaniumWallPlate_Dif" Path="Textures/ReinforcedTitaniumWallPlate.png" />
+    <Texture Id="AdvancedConstruction.ReinforcedTitaniumWallPortholes_Dif" Path="Textures/ReinforcedTitaniumWallPortholes.png" />
+
+    <Wall Id="ReinforcedMetalWallBacking" Parent="Wall.Base" WallType="Metal" Tier="2" HideBuildable="true">
+        <DisplayName Value="Metal Reinforced Wall" />
+        <PrefabSummary>The plating behind a Metal Reinforced Wall.</PrefabSummary>
+        <!-- An empty picture, the one that the game changes by itself, then what the wall draws over the plating (WallDrawing.cs). -->
+        <Sprite X="0" Y="0" W="4" H="4" SizeX="1" SizeY="1" Layer="Walls" Order="0">
+            <TextureRef Id="AdvancedConstruction.ReinforcedMetalWallRib_Dif" />
+        </Sprite>
+        <Sprite Name="Bar" X="0" Y="0" W="192" H="192" SizeX="1" SizeY="1" Layer="Walls" Order="1">
+            <TextureRef Id="AdvancedConstruction.ReinforcedMetalWallBar_Dif" />
+        </Sprite>
+        <Sprite Name="Shade" X="0" Y="0" W="8" H="1024" SizeX="1" SizeY="1" Layer="Network" Order="3">
+            <TextureRef Id="AdvancedConstruction.ReinforcedMetalWallShade_Dif" />
+        </Sprite>
+        <PhysicsProperties Mass="0" Displacement="0" />
+    </Wall>
+
+    <Beam Id="ReinforcedMetalWall" Parent="Beam.Base" Tier="2" WallType="Metal">
+        <DisplayName Value="Metal Reinforced Wall" />
+        <PrefabSummary>Riveted frames from the shipyards of the Last War, still the measure of an honest bulkhead. A wall with its beams built in: it seals the room and shares the pressure on the hull.</PrefabSummary>
+        <Wall>
+            <ThingRef Id="ReinforcedMetalWallBacking" />
+        </Wall>
+        <Sprite Name="Cross" W="256" H="256" SizeX="1" SizeY="1" Layer="Walls" Order="1">
+            <TextureRef Id="Metal_Beam_Dif" />
+        </Sprite>
+        <!-- Plain plating: with MakeVariant, the game draws an edge on each side of the ladders. -->
+        <Sprite Name="Plate" X="512" Y="512" W="256" H="256" SizeX="1" SizeY="1" Layer="Walls" Order="0">
+            <TextureRef Id="Wall_Metal_Dif" />
+        </Sprite>
+        <Sprite Name="Rib" X="0" Y="0" W="192" H="192" SizeX="1" SizeY="1" Layer="Network" Order="2">
+            <TextureRef Id="AdvancedConstruction.ReinforcedMetalWallRib_Dif" />
+        </Sprite>
+        <PhysicsProperties Mass="0.95" Displacement="4" ImpactArmor="90" MaxPressure="250" />
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="3">
+            <ThingRef Id="Steel"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="3">
+            <ThingRef Id="SteelScrews"/>
+        </ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIron" />
+    </Beam>
+
+    <!-- The same piece behind a hull corner: a wall, which carries no pressure. The code puts it there, and changes it back. -->
+    <Wall Id="ReinforcedMetalWallCorner" Parent="Wall.Base" WallType="Metal" Tier="2" HideBuildable="true">
+        <DisplayName Value="Metal Reinforced Wall" />
+        <PrefabSummary>A Metal Reinforced Wall behind a hull corner. The corner carries the pressure.</PrefabSummary>
+        <Sprite X="0" Y="0" W="4" H="4" SizeX="1" SizeY="1" Layer="Walls" Order="0">
+            <TextureRef Id="AdvancedConstruction.ReinforcedMetalWallRib_Dif" />
+        </Sprite>
+        <Sprite Name="Plate" X="512" Y="512" W="256" H="256" SizeX="1" SizeY="1" Layer="Walls" Order="0">
+            <TextureRef Id="Wall_Metal_Dif" />
+        </Sprite>
+        <Sprite Name="Rib" X="0" Y="0" W="192" H="192" SizeX="1" SizeY="1" Layer="Network" Order="2">
+            <TextureRef Id="AdvancedConstruction.ReinforcedMetalWallRib_Dif" />
+        </Sprite>
+        <Sprite Name="Shade" X="0" Y="0" W="8" H="1024" SizeX="1" SizeY="1" Layer="Network" Order="3">
+            <TextureRef Id="AdvancedConstruction.ReinforcedMetalWallShade_Dif" />
+        </Sprite>
+        <PhysicsProperties Mass="0.95" Displacement="0" />
+        <ResourceRequirement Quantity="3">
+            <ThingRef Id="Steel"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="3">
+            <ThingRef Id="SteelScrews"/>
+        </ResourceRequirement>
+    </Wall>
+
+    <!-- Wood: as Metal. -->
+    <Wall Id="ReinforcedWoodWallBacking" Parent="Wall.Base" WallType="Wood" Tier="1" HideBuildable="true">
+        <DisplayName Value="Wood Reinforced Wall" />
+        <PrefabSummary>The plating behind a Wood Reinforced Wall.</PrefabSummary>
+        <Sprite X="0" Y="0" W="4" H="4" SizeX="1" SizeY="1" Layer="Walls" Order="0">
+            <TextureRef Id="AdvancedConstruction.ReinforcedWoodWallRib_Dif" />
+        </Sprite>
+        <Sprite Name="Bar" X="0" Y="0" W="192" H="192" SizeX="1" SizeY="1" Layer="Walls" Order="1">
+            <TextureRef Id="AdvancedConstruction.ReinforcedWoodWallBar_Dif" />
+        </Sprite>
+        <Sprite Name="Shade" X="0" Y="0" W="8" H="1024" SizeX="1" SizeY="1" Layer="Network" Order="3">
+            <TextureRef Id="AdvancedConstruction.ReinforcedWoodWallShade_Dif" />
+        </Sprite>
+        <PhysicsProperties Mass="0" Displacement="0" />
+    </Wall>
+
+    <Beam Id="ReinforcedWoodWall" Parent="Beam.Base" Tier="1" WallType="Wood">
+        <DisplayName Value="Wood Reinforced Wall" />
+        <PrefabSummary>Planks and iron straps, the way the first submariners closed a hull. It creaks, it burns, it holds. A wall with its beams built in: it seals the room and shares the pressure on the hull.</PrefabSummary>
+        <Wall>
+            <ThingRef Id="ReinforcedWoodWallBacking" />
+        </Wall>
+        <Sprite Name="Cross" W="256" H="256" SizeX="1" SizeY="1" Layer="Walls" Order="1">
+            <TextureRef Id="Wood_Beam_Dif" />
+        </Sprite>
+        <Sprite Name="Plate" X="512" Y="512" W="256" H="256" SizeX="1" SizeY="1" Layer="Walls" Order="0">
+            <TextureRef Id="Wall_Wood_Dif" />
+        </Sprite>
+        <Sprite Name="Rib" X="0" Y="0" W="192" H="192" SizeX="1" SizeY="1" Layer="Network" Order="2">
+            <TextureRef Id="AdvancedConstruction.ReinforcedWoodWallRib_Dif" />
+        </Sprite>
+        <PhysicsProperties Mass="0.575" Displacement="4" ImpactArmor="90" MaxPressure="100" />
+        <Flammability CanBurn="true" Combustibility="0.08" AutoExtinguish="0.1" DamagePerTick="0.005" />
+        <ResourceRequirement Quantity="3">
+            <ThingRef Id="Plank"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="2">
+            <ThingRef Id="IronSheets"/>
+        </ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageWoodIron" />
+    </Beam>
+
+    <Wall Id="ReinforcedWoodWallCorner" Parent="Wall.Base" WallType="Wood" Tier="1" HideBuildable="true">
+        <DisplayName Value="Wood Reinforced Wall" />
+        <PrefabSummary>A Wood Reinforced Wall behind a hull corner. The corner carries the pressure.</PrefabSummary>
+        <Sprite X="0" Y="0" W="4" H="4" SizeX="1" SizeY="1" Layer="Walls" Order="0">
+            <TextureRef Id="AdvancedConstruction.ReinforcedWoodWallRib_Dif" />
+        </Sprite>
+        <Sprite Name="Plate" X="512" Y="512" W="256" H="256" SizeX="1" SizeY="1" Layer="Walls" Order="0">
+            <TextureRef Id="Wall_Wood_Dif" />
+        </Sprite>
+        <Sprite Name="Rib" X="0" Y="0" W="192" H="192" SizeX="1" SizeY="1" Layer="Network" Order="2">
+            <TextureRef Id="AdvancedConstruction.ReinforcedWoodWallRib_Dif" />
+        </Sprite>
+        <Sprite Name="Shade" X="0" Y="0" W="8" H="1024" SizeX="1" SizeY="1" Layer="Network" Order="3">
+            <TextureRef Id="AdvancedConstruction.ReinforcedWoodWallShade_Dif" />
+        </Sprite>
+        <PhysicsProperties Mass="0.575" Displacement="0" />
+        <ResourceRequirement Quantity="3">
+            <ThingRef Id="Plank"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="2">
+            <ThingRef Id="IronSheets"/>
+        </ResourceRequirement>
+    </Wall>
+
+    <!-- Alloy: as Metal. -->
+    <Wall Id="ReinforcedAlloyWallBacking" Parent="Wall.Base" WallType="Alloy" Tier="3" HideBuildable="true">
+        <DisplayName Value="Alloy Reinforced Wall" />
+        <PrefabSummary>The plating behind an Alloy Reinforced Wall.</PrefabSummary>
+        <Sprite X="0" Y="0" W="4" H="4" SizeX="1" SizeY="1" Layer="Walls" Order="0">
+            <TextureRef Id="AdvancedConstruction.ReinforcedAlloyWallRib_Dif" />
+        </Sprite>
+        <Sprite Name="Bar" X="0" Y="0" W="192" H="192" SizeX="1" SizeY="1" Layer="Walls" Order="1">
+            <TextureRef Id="AdvancedConstruction.ReinforcedAlloyWallBar_Dif" />
+        </Sprite>
+        <Sprite Name="Shade" X="0" Y="0" W="8" H="1024" SizeX="1" SizeY="1" Layer="Network" Order="3">
+            <TextureRef Id="AdvancedConstruction.ReinforcedAlloyWallShade_Dif" />
+        </Sprite>
+        <PhysicsProperties Mass="0" Displacement="0" />
+    </Wall>
+
+    <Beam Id="ReinforcedAlloyWall" Parent="Beam.Base" Tier="3" WallType="Alloy">
+        <DisplayName Value="Alloy Reinforced Wall" />
+        <PrefabSummary>Bolted girders and pierced webs: war engineers counted every kilo, and none of the hours. A wall with its beams built in: it seals the room and shares the pressure on the hull.</PrefabSummary>
+        <Wall>
+            <ThingRef Id="ReinforcedAlloyWallBacking" />
+        </Wall>
+        <Sprite Name="Cross" W="256" H="256" SizeX="1" SizeY="1" Layer="Walls" Order="1">
+            <TextureRef Id="HeavyMetal_Beam_Dif" />
+        </Sprite>
+        <Sprite Name="Plate" X="512" Y="512" W="256" H="256" SizeX="1" SizeY="1" Layer="Walls" Order="0">
+            <TextureRef Id="Wall_HeavyMetal_Dif" />
+        </Sprite>
+        <Sprite Name="Rib" X="0" Y="0" W="192" H="192" SizeX="1" SizeY="1" Layer="Network" Order="2">
+            <TextureRef Id="AdvancedConstruction.ReinforcedAlloyWallRib_Dif" />
+        </Sprite>
+        <PhysicsProperties Mass="1.125" Displacement="4" ImpactArmor="90" MaxPressure="500" />
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="5">
+            <ThingRef Id="Alloys"/>
+        </ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronNickel" />
+    </Beam>
+
+    <Wall Id="ReinforcedAlloyWallCorner" Parent="Wall.Base" WallType="Alloy" Tier="3" HideBuildable="true">
+        <DisplayName Value="Alloy Reinforced Wall" />
+        <PrefabSummary>An Alloy Reinforced Wall behind a hull corner. The corner carries the pressure.</PrefabSummary>
+        <Sprite X="0" Y="0" W="4" H="4" SizeX="1" SizeY="1" Layer="Walls" Order="0">
+            <TextureRef Id="AdvancedConstruction.ReinforcedAlloyWallRib_Dif" />
+        </Sprite>
+        <Sprite Name="Plate" X="512" Y="512" W="256" H="256" SizeX="1" SizeY="1" Layer="Walls" Order="0">
+            <TextureRef Id="Wall_HeavyMetal_Dif" />
+        </Sprite>
+        <Sprite Name="Rib" X="0" Y="0" W="192" H="192" SizeX="1" SizeY="1" Layer="Network" Order="2">
+            <TextureRef Id="AdvancedConstruction.ReinforcedAlloyWallRib_Dif" />
+        </Sprite>
+        <Sprite Name="Shade" X="0" Y="0" W="8" H="1024" SizeX="1" SizeY="1" Layer="Network" Order="3">
+            <TextureRef Id="AdvancedConstruction.ReinforcedAlloyWallShade_Dif" />
+        </Sprite>
+        <PhysicsProperties Mass="1.125" Displacement="0" />
+        <ResourceRequirement Quantity="5">
+            <ThingRef Id="Alloys"/>
+        </ResourceRequirement>
+    </Wall>
+
+    <!-- Titanium: as Metal, with its own plating, and beams that meet in welded nodes (WallKind.Welded). -->
+    <Wall Id="ReinforcedTitaniumWallBacking" Parent="Wall.Base" WallType="Titanium" Tier="4" HideBuildable="true">
+        <DisplayName Value="Titanium Reinforced Wall" />
+        <PrefabSummary>The plating behind a Titanium Reinforced Wall.</PrefabSummary>
+        <Sprite X="0" Y="0" W="4" H="4" SizeX="1" SizeY="1" Layer="Walls" Order="0">
+            <TextureRef Id="AdvancedConstruction.ReinforcedTitaniumWallRib_Dif" />
+        </Sprite>
+        <Sprite Name="Bar" X="0" Y="0" W="192" H="192" SizeX="1" SizeY="1" Layer="Walls" Order="1">
+            <TextureRef Id="AdvancedConstruction.ReinforcedTitaniumWallBar_Dif" />
+        </Sprite>
+        <Sprite Name="Shade" X="0" Y="0" W="8" H="1024" SizeX="1" SizeY="1" Layer="Network" Order="3">
+            <TextureRef Id="AdvancedConstruction.ReinforcedTitaniumWallShade_Dif" />
+        </Sprite>
+        <PhysicsProperties Mass="0" Displacement="0" />
+    </Wall>
+
+    <Beam Id="ReinforcedTitaniumWall" Parent="Beam.Base" Tier="4" WallType="Titanium">
+        <DisplayName Value="Titanium Reinforced Wall" />
+        <PrefabSummary>The infamous Depth-Raiders had no bolts to pop: plate and frame were welded into one piece, for crews who did not plan on turning back. A wall with its beams built in: it seals the room and shares the pressure on the hull.</PrefabSummary>
+        <Wall>
+            <ThingRef Id="ReinforcedTitaniumWallBacking" />
+        </Wall>
+        <Sprite Name="Cross" W="256" H="256" SizeX="1" SizeY="1" Layer="Walls" Order="1">
+            <TextureRef Id="Titanium_Beam_Dif" />
+        </Sprite>
+        <Sprite Name="Plate" X="0" Y="0" W="256" H="256" SizeX="1" SizeY="1" Layer="Walls" Order="0">
+            <TextureRef Id="AdvancedConstruction.ReinforcedTitaniumWallPlate_Dif" />
+        </Sprite>
+        <Sprite Name="Rib" X="0" Y="0" W="192" H="192" SizeX="1" SizeY="1" Layer="Network" Order="2">
+            <TextureRef Id="AdvancedConstruction.ReinforcedTitaniumWallRib_Dif" />
+        </Sprite>
+        <PhysicsProperties Mass="1.3" Displacement="4" ImpactArmor="90" MaxPressure="1000" />
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="5">
+            <ThingRef Id="AdvancedAlloys"/>
+        </ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageTitaniumOreNickel" />
+    </Beam>
+
+    <Wall Id="ReinforcedTitaniumWallCorner" Parent="Wall.Base" WallType="Titanium" Tier="4" HideBuildable="true">
+        <DisplayName Value="Titanium Reinforced Wall" />
+        <PrefabSummary>A Titanium Reinforced Wall behind a hull corner. The corner carries the pressure.</PrefabSummary>
+        <Sprite X="0" Y="0" W="4" H="4" SizeX="1" SizeY="1" Layer="Walls" Order="0">
+            <TextureRef Id="AdvancedConstruction.ReinforcedTitaniumWallRib_Dif" />
+        </Sprite>
+        <Sprite Name="Plate" X="0" Y="0" W="256" H="256" SizeX="1" SizeY="1" Layer="Walls" Order="0">
+            <TextureRef Id="AdvancedConstruction.ReinforcedTitaniumWallPlate_Dif" />
+        </Sprite>
+        <Sprite Name="Rib" X="0" Y="0" W="192" H="192" SizeX="1" SizeY="1" Layer="Network" Order="2">
+            <TextureRef Id="AdvancedConstruction.ReinforcedTitaniumWallRib_Dif" />
+        </Sprite>
+        <Sprite Name="Shade" X="0" Y="0" W="8" H="1024" SizeX="1" SizeY="1" Layer="Network" Order="3">
+            <TextureRef Id="AdvancedConstruction.ReinforcedTitaniumWallShade_Dif" />
+        </Sprite>
+        <PhysicsProperties Mass="1.3" Displacement="0" />
+        <ResourceRequirement Quantity="5">
+            <ThingRef Id="AdvancedAlloys"/>
+        </ResourceRequirement>
+    </Wall>
+
+    <!-- Portholes: one object, Reinforced Porthole, put over Reinforced Walls that do not change. The game's rotate key (Tab) changes its
+         shape: 4 cells, 2 one above the other (Tall) or 2 side by side (Wide), these two hidden from the menu. AttachPoint: the only
+         structure of the game that takes no room in its cells. InteractCells: where the crew reaches the walls below from.
+         Picture: at the bottom, one column for each cell (plating with a hole, that Portholes.cs puts on the walls); at the right, the portholes. -->
+    <Texture Id="AdvancedConstruction.ReinforcedMetalWallPortholes_Dif" Path="Textures/ReinforcedMetalWallPortholes.png" />
+    <AttachPoint Id="ReinforcedPorthole" Tier="2" Category="Hull">
+        <DisplayName Value="Reinforced Porthole" />
+        <PrefabSummary>A porthole for Reinforced Walls already built. The rotate key (Tab) changes its shape: over 4 cells, or over 2 cells, one above the other or side by side.</PrefabSummary>
+        <Grids>
+            <Grid X="0" Y="0" />
+            <Grid X="1" Y="0" />
+            <Grid X="0" Y="1" />
+            <Grid X="1" Y="1" />
+        </Grids>
+        <InteractCells>
+            <Cell X="-1" Y="-2" />
+            <Cell X="0" Y="-2" />
+            <Cell X="1" Y="-2" />
+            <Cell X="2" Y="-2" />
+            <Cell X="-1" Y="-1" />
+            <Cell X="0" Y="-1" />
+            <Cell X="1" Y="-1" />
+            <Cell X="2" Y="-1" />
+            <Cell X="-1" Y="0" />
+            <Cell X="0" Y="0" />
+            <Cell X="1" Y="0" />
+            <Cell X="2" Y="0" />
+            <Cell X="-1" Y="1" />
+            <Cell X="0" Y="1" />
+            <Cell X="1" Y="1" />
+            <Cell X="2" Y="1" />
+            <Cell X="-1" Y="2" />
+            <Cell X="0" Y="2" />
+            <Cell X="1" Y="2" />
+            <Cell X="2" Y="2" />
+        </InteractCells>
+        <Sprite X="1004" Y="204" W="384" H="384" SizeX="2" SizeY="2" Layer="Network" Order="5">
+            <TextureRef Id="AdvancedConstruction.ReinforcedMetalWallPortholes_Dif" />
+            <Position X="0.5" Y="0.5" Z="0" />
+        </Sprite>
+        <!-- The light of the game's porthole, in the middle. -->
+        <LightSource Name="SkyLight">
+            <Position X="0.5" Y="0.5" Z="0" />
+            <Scale X="5" Y="5" Z="1" />
+            <WorldColor a="0.5" />
+        </LightSource>
+        <PhysicsProperties Mass="0" Displacement="0" />
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="4">
+            <ThingRef Id="Glass"/>
+        </ResourceRequirement>
+        <Colliders>
+            <BoxCollider IsTrigger="true">
+                <Offset X="0.5" Y="0.5" />
+                <Size X="1.36" Y="1.36" />
+            </BoxCollider>
+        </Colliders>
+    </AttachPoint>
+    <AttachPoint Id="ReinforcedPortholeTall" Tier="2" Category="Hull" HideBuildable="true">
+        <DisplayName Value="Reinforced Porthole" />
+        <PrefabSummary>A porthole for Reinforced Walls already built. The rotate key (Tab) changes its shape: over 4 cells, or over 2 cells, one above the other or side by side.</PrefabSummary>
+        <Grids>
+            <Grid X="0" Y="0" />
+            <Grid X="0" Y="1" />
+        </Grids>
+        <InteractCells>
+            <Cell X="-1" Y="-2" />
+            <Cell X="1" Y="-2" />
+            <Cell X="-1" Y="-1" />
+            <Cell X="0" Y="-1" />
+            <Cell X="1" Y="-1" />
+            <Cell X="-1" Y="0" />
+            <Cell X="0" Y="0" />
+            <Cell X="1" Y="0" />
+            <Cell X="-1" Y="1" />
+            <Cell X="0" Y="1" />
+            <Cell X="1" Y="1" />
+            <Cell X="-1" Y="2" />
+            <Cell X="0" Y="2" />
+            <Cell X="1" Y="2" />
+        </InteractCells>
+        <Sprite X="1396" Y="204" W="192" H="384" SizeX="1" SizeY="2" Layer="Network" Order="5">
+            <TextureRef Id="AdvancedConstruction.ReinforcedMetalWallPortholes_Dif" />
+            <Position X="0" Y="0.5" Z="0" />
+        </Sprite>
+        <!-- The light of the game's porthole, in the middle. -->
+        <LightSource Name="SkyLight">
+            <Position X="0" Y="0.5" Z="0" />
+            <Scale X="5" Y="5" Z="1" />
+            <WorldColor a="0.5" />
+        </LightSource>
+        <PhysicsProperties Mass="0" Displacement="0" />
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="4">
+            <ThingRef Id="Glass"/>
+        </ResourceRequirement>
+        <Colliders>
+            <BoxCollider IsTrigger="true">
+                <Offset X="0" Y="0.5" />
+                <Size X="1" Y="1.12" />
+            </BoxCollider>
+        </Colliders>
+    </AttachPoint>
+    <AttachPoint Id="ReinforcedPortholeWide" Tier="2" Category="Hull" HideBuildable="true">
+        <DisplayName Value="Reinforced Porthole" />
+        <PrefabSummary>A porthole for Reinforced Walls already built. The rotate key (Tab) changes its shape: over 4 cells, or over 2 cells, one above the other or side by side.</PrefabSummary>
+        <Grids>
+            <Grid X="0" Y="0" />
+            <Grid X="1" Y="0" />
+        </Grids>
+        <InteractCells>
+            <Cell X="-1" Y="-2" />
+            <Cell X="0" Y="-2" />
+            <Cell X="1" Y="-2" />
+            <Cell X="2" Y="-2" />
+            <Cell X="-1" Y="-1" />
+            <Cell X="0" Y="-1" />
+            <Cell X="1" Y="-1" />
+            <Cell X="2" Y="-1" />
+            <Cell X="-1" Y="0" />
+            <Cell X="0" Y="0" />
+            <Cell X="1" Y="0" />
+            <Cell X="2" Y="0" />
+            <Cell X="-1" Y="1" />
+            <Cell X="0" Y="1" />
+            <Cell X="1" Y="1" />
+            <Cell X="2" Y="1" />
+        </InteractCells>
+        <Sprite X="1596" Y="204" W="384" H="192" SizeX="2" SizeY="1" Layer="Network" Order="5">
+            <TextureRef Id="AdvancedConstruction.ReinforcedMetalWallPortholes_Dif" />
+            <Position X="0.5" Y="0" Z="0" />
+        </Sprite>
+        <!-- The light of the game's porthole, in the middle. -->
+        <LightSource Name="SkyLight">
+            <Position X="0.5" Y="0" Z="0" />
+            <Scale X="5" Y="5" Z="1" />
+            <WorldColor a="0.5" />
+        </LightSource>
+        <PhysicsProperties Mass="0" Displacement="0" />
+        <Flammability CanBurn="false" />
+        <ResourceRequirement Quantity="4">
+            <ThingRef Id="Glass"/>
+        </ResourceRequirement>
+        <Colliders>
+            <BoxCollider IsTrigger="true">
+                <Offset X="0.5" Y="0" />
+                <Size X="1.12" Y="1" />
+            </BoxCollider>
+        </Colliders>
+    </AttachPoint>
+
+    <!-- Inner pieces: the player does not build them, so they have no page in the Codex. -->
+    <CodexLeaveOut Id="AdvancedConstruction.LeaveOut.ReinforcedMetalWallBacking" Type="WallDef" Path="Id" Value="ReinforcedMetalWallBacking" />
+    <CodexLeaveOut Id="AdvancedConstruction.LeaveOut.ReinforcedMetalWallCorner" Type="WallDef" Path="Id" Value="ReinforcedMetalWallCorner" />
+    <CodexLeaveOut Id="AdvancedConstruction.LeaveOut.ReinforcedWoodWallBacking" Type="WallDef" Path="Id" Value="ReinforcedWoodWallBacking" />
+    <CodexLeaveOut Id="AdvancedConstruction.LeaveOut.ReinforcedWoodWallCorner" Type="WallDef" Path="Id" Value="ReinforcedWoodWallCorner" />
+    <CodexLeaveOut Id="AdvancedConstruction.LeaveOut.ReinforcedAlloyWallBacking" Type="WallDef" Path="Id" Value="ReinforcedAlloyWallBacking" />
+    <CodexLeaveOut Id="AdvancedConstruction.LeaveOut.ReinforcedAlloyWallCorner" Type="WallDef" Path="Id" Value="ReinforcedAlloyWallCorner" />
+    <CodexLeaveOut Id="AdvancedConstruction.LeaveOut.ReinforcedTitaniumWallBacking" Type="WallDef" Path="Id" Value="ReinforcedTitaniumWallBacking" />
+    <CodexLeaveOut Id="AdvancedConstruction.LeaveOut.ReinforcedTitaniumWallCorner" Type="WallDef" Path="Id" Value="ReinforcedTitaniumWallCorner" />
+    <CodexLeaveOut Id="AdvancedConstruction.LeaveOut.ReinforcedPortholeTall" Type="AttachPointDef" Path="Id" Value="ReinforcedPortholeTall" />
+    <CodexLeaveOut Id="AdvancedConstruction.LeaveOut.ReinforcedPortholeWide" Type="AttachPointDef" Path="Id" Value="ReinforcedPortholeWide" />
+</Defs>

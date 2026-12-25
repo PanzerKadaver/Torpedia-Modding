@@ -1,0 +1,29 @@
+Advanced Construction : the images
+
+The GNU General Public License, which applies to the code of this mod, does not cover its images (the Textures folder).
+
+
+1. IMAGES MADE FROM TORPEDIA'S OWN
+
+They are modified versions of images of the game Torpedia. They remain the property of Ahwoo, and cannot be reused elsewhere
+(especially in other games) without their consent.
+
+  ReinforcedWoodWallRib.png             from the wooden beams
+  ReinforcedWoodWallBar.png             from the wooden beams
+  ReinforcedMetalWallRib.png            from the metal beams
+  ReinforcedMetalWallBar.png            from the metal beams
+  ReinforcedWoodWallPortholes.png       from the wooden wall and its window; the plank frame is new
+  ReinforcedMetalWallPortholes.png      from the metal wall and its window
+  ReinforcedAlloyWallPortholes.png      from the alloy wall and its window
+  ReinforcedTitaniumWallPortholes.png   from the window of the titanium wall; the plating and its frame are new
+  HullLadderCornerTL.png                from the Rung Ladder
+  HullLadderCornerTR.png                from the Rung Ladder
+  HullLadderCornerBL.png                from the Rung Ladder
+  HullLadderCornerBR.png                from the Rung Ladder
+
+
+2. ALL THE OTHER IMAGES
+
+  Copyright (C) 2026 PanzerKadaver. All rights reserved.
+
+They are new, and are my property. They may only be shared as part of this mod.

@@ -197,6 +197,7 @@ public static class HullEquipment
         if (gridBase is not null)
         {
             __result = Judge(__instance, grid, gridBase, rotation, __result);
+            __result = __result.CanBuild ? InlineBallasts.Check(__instance, gridBase, grid, __result) : __result;
         }
     }
 

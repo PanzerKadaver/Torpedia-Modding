@@ -18,6 +18,7 @@ piece declares only what is its own; the rest comes for free.
 | `Mast.cs` | The Snorkels Mk II and Mk III : placing, moving and drawing the mast. |
 | `Snorkel.cs` | What a snorkel changes for the exhaust pipes, the generators and the smoke. |
 | `Regulator.cs` | The Osmotic Regulator : a console on the exhaust pipe of a Snorkel Mk III. Several are allowed. |
+| `InlineBallasts.cs` | The Inline Ballast Tanks : where they go, their turbines, their mirrored console. The game's own ballast tanks, so no family. |
 | **The sonar and the ore scanner** | |
 | `Sonars.cs` | The sonars, their ranges, and the second beam of the Mk III. |
 | `Ores.cs`, `OreScanner.cs` | Which ores; the ore scanners, and what they add to the sonar's sweep. |

@@ -1,0 +1,254 @@
+<Defs>
+    <!-- Inline Ballast Tanks: the game's ballast tanks, built into the hull as a torpedo tube is. Half the volume and the mass, a pump about
+         three times slower, pumping power a quarter lower, twice the cost. They can also be placed mirrored: the code keeps the console
+         upright. The code (InlineBallasts.cs) asks for full blocks, Alloy or better. BlocksLight gives their pictures
+         the tint of the hull, bluer with the depth, as the game does for its Diving Plane. -->
+    <Texture Id="AdvancedHullEquipment.InlineAlloyBallastTank_Dif" Path="Textures/InlineAlloyBallastTank.png" />
+    <Texture Id="AdvancedHullEquipment.InlineAlloyBallastTankConsole_Dif" Path="Textures/InlineAlloyBallastTankConsole.png" />
+    <Texture Id="AdvancedHullEquipment.InlineAlloyBallastTankWheelLeft_Dif" Path="Textures/InlineAlloyBallastTankWheelLeft.png" />
+    <Texture Id="AdvancedHullEquipment.InlineAlloyBallastTankWheelRight_Dif" Path="Textures/InlineAlloyBallastTankWheelRight.png" />
+    <Texture Id="AdvancedHullEquipment.InlineAlloyBallastTankFront_Dif" Path="Textures/InlineAlloyBallastTankFront.png" />
+    <Texture Id="AdvancedHullEquipment.InlineTitaniumBallastTank_Dif" Path="Textures/InlineTitaniumBallastTank.png" />
+    <Texture Id="AdvancedHullEquipment.InlineTitaniumBallastTankConsole_Dif" Path="Textures/InlineTitaniumBallastTankConsole.png" />
+    <Texture Id="AdvancedHullEquipment.InlineTitaniumBallastTankBlades_Dif" Path="Textures/InlineTitaniumBallastTankBlades.png" />
+    <Texture Id="AdvancedHullEquipment.InlineTitaniumBallastTankGlow_Dif" Path="Textures/InlineTitaniumBallastTankGlow.png" />
+
+    <AnimSignal Id="AdvancedHullEquipment.Purging" />
+
+    <!-- Where the turbines are, given by the mod: forwards to fill, backwards to purge. One round of the clip is one blade, then the same
+         drawing starts again (nine like blades, 40 degrees). Positive is counterclockwise. -->
+    <AnimationClip Id="AdvancedHullEquipment.InlineBallastWheels" Duration="1" Loop="false">
+        <Track Handle="WheelLeft">
+            <Rotation Sample="Linear">
+                <Key Time="0" Degrees="0" />
+                <Key Time="1" Degrees="-40" />
+            </Rotation>
+        </Track>
+        <Track Handle="WheelRight">
+            <Rotation Sample="Linear">
+                <Key Time="0" Degrees="0" />
+                <Key Time="1" Degrees="40" />
+            </Rotation>
+        </Track>
+    </AnimationClip>
+    <AnimationClip Id="AdvancedHullEquipment.InlineBallastBlades" Duration="1" Loop="false">
+        <Track Handle="Blades">
+            <Position Sample="Linear">
+                <Key Time="0" Y="0" />
+                <Key Time="1" Y="-0.1172" />
+            </Position>
+        </Track>
+    </AnimationClip>
+
+    <!-- The cells: a faint glow, by the speed of the turbine; when purging, a heartbeat over it (two beats, a pause). The mod gives where it
+         is, and always ends a beat that has begun. -->
+    <AnimationClip Id="AdvancedHullEquipment.InlineBallastGlow" Duration="1" Loop="false">
+        <Track Handle="Glow">
+            <Color Sample="Linear">
+                <Key Time="0" A="0" />
+                <Key Time="1" A="0.4" />
+            </Color>
+        </Track>
+    </AnimationClip>
+    <AnimationClip Id="AdvancedHullEquipment.InlineBallastBeat" Duration="1" Loop="false">
+        <Track Handle="Beat">
+            <Color Sample="Linear">
+                <Key Time="0" A="0" />
+                <Key Time="0.09" A="1" />
+                <Key Time="0.2" A="0.25" />
+                <Key Time="0.3" A="0.8" />
+                <Key Time="0.55" A="0.08" />
+                <Key Time="0.7" A="0" />
+                <Key Time="1" A="0" />
+            </Color>
+        </Track>
+    </AnimationClip>
+
+    <BallastTank Id="InlineAlloyBallastTank" Skill="Engineering" Tier="3" Category="Device" WorkSpeed="2">
+        <Window Kind="BallastTanks" Show="Fitted" />
+        <Exclude Rule="Devices" />
+        <Exclude Rule="Furniture" />
+        <Exclude Rule="MountedDevice" />
+        <Placement Rule="UseBlocked" />
+        <RotationMode Value="HorizontalRotate180" />
+        <BasePowerUsage Value="2" />
+        <ActivePowerUsage Value="22.5" />
+        <DisplayName Value="Inline Alloy Ballast Tank" />
+        <PrefabSummary>War yards wasted no space: these pressure bottles and their turbines sit inside the armour itself, leaving the deck free. Needs 4 hull blocks in a row, Alloy or better. Adds the Ballast Tanks gauges to the Devices bar.</PrefabSummary>
+        <Sprite PixelsPerUnit="256" PivotX="0.375" PivotY="0.5" SizeX="4" SizeY="1" BlocksLight="true" OccludesLight="false" Layer="HullOver" Order="2">
+            <TextureRef Id="AdvancedHullEquipment.InlineAlloyBallastTank_Dif" />
+        </Sprite>
+        <!-- The wheels turn; Front, before them, has the hubs and the shadows. -->
+        <Sprite Name="WheelLeft" PivotX="0.5" PivotY="0.5" SizeX="0.4141" SizeY="0.4141" BlocksLight="true" OccludesLight="false" Layer="HullOver" Order="3" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="AdvancedHullEquipment.InlineAlloyBallastTankWheelLeft_Dif" />
+            <Position X="1.2617" Y="0" Z="0" />
+        </Sprite>
+        <Sprite Name="WheelRight" PivotX="0.5" PivotY="0.5" SizeX="0.4141" SizeY="0.4141" BlocksLight="true" OccludesLight="false" Layer="HullOver" Order="3" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="AdvancedHullEquipment.InlineAlloyBallastTankWheelRight_Dif" />
+            <Position X="1.9961" Y="0" Z="0" />
+        </Sprite>
+        <Sprite Name="Front" PixelsPerUnit="256" PivotX="0.375" PivotY="0.5" SizeX="4" SizeY="1" BlocksLight="true" OccludesLight="false" Layer="HullOver" Order="4" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="AdvancedHullEquipment.InlineAlloyBallastTankFront_Dif" />
+        </Sprite>
+        <Sprite Name="Console" PivotX="0.5" PivotY="0.5" SizeX="0.8125" SizeY="1" BlocksLight="true" OccludesLight="false" Layer="HullOver" Order="4" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="AdvancedHullEquipment.InlineAlloyBallastTankConsole_Dif" />
+            <Position X="0.5" Y="0" Z="0" />
+        </Sprite>
+        <Sprite Name="WaterLevel" PivotX="0.5" PivotY="0" SizeX="0.078" SizeY="0.438" Layer="HullOver" Order="5">
+            <TextureRef Id="BallastTank_WaterLevel_Dif" />
+            <Position X="0.695" Y="-0.219" Z="0" />
+        </Sprite>
+        <PowerLights>
+            <Red X="0.316" Y="0.217" />
+            <Green X="0.426" Y="0.217" />
+        </PowerLights>
+        <!-- Filling: the right wheel turns counterclockwise, the one beside it clockwise. Purging: the other way. -->
+        <Animation Driver="Continuous">
+            <AnimSignalRef Id="Direction" />
+            <AnimationClipRef Id="AdvancedHullEquipment.InlineBallastWheels" />
+        </Animation>
+        <TankVolume Value="200" />
+        <PumpSpeed Value="3.5" />
+        <PhysicsProperties Mass="2.8" Displacement="5" />
+        <Grids>
+            <Grid X="0" Y="0" />
+            <Grid X="-1" Y="0" />
+            <Grid X="1" Y="0" />
+            <Grid X="2" Y="0" />
+        </Grids>
+        <GridRules>
+            <Require x="-1" Flag="Hull" />
+            <Require x="0" Flag="Hull" />
+            <Require x="1" Flag="Hull" />
+            <Require x="2" Flag="Hull" />
+        </GridRules>
+        <Colliders>
+            <BoxCollider IsTrigger="true">
+                <Offset X="0.5" Y="0" />
+                <Size X="4" Y="1" />
+            </BoxCollider>
+        </Colliders>
+        <ResourceRequirement Quantity="28">
+            <ThingRef Id="Alloys"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="6">
+            <ThingRef Id="Wire"/>
+        </ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronNickel10" />
+        <Flammability CanBurn="true" Combustibility="0.1" AutoExtinguish="0.1" DamagePerTick="0.01"/>
+        <!-- From above, or from below as a block of hull: a room is 2 cells high, so its floor is at -2. -->
+        <InteractCells>
+            <Cell X="0" Y="1" />
+            <Cell X="1" Y="1" />
+            <Cell X="-1" Y="1" />
+            <Cell X="2" Y="1" />
+            <Cell X="0" Y="-1" />
+            <Cell X="1" Y="-1" />
+            <Cell X="-1" Y="-1" />
+            <Cell X="2" Y="-1" />
+            <Cell X="0" Y="-2" />
+            <Cell X="1" Y="-2" />
+            <Cell X="-1" Y="-2" />
+            <Cell X="2" Y="-2" />
+        </InteractCells>
+    </BallastTank>
+
+    <BallastTank Id="InlineTitaniumBallastTank" Skill="Engineering" Tier="4" Category="Device" WorkSpeed="2">
+        <Window Kind="BallastTanks" Show="Fitted" />
+        <Exclude Rule="Devices" />
+        <Exclude Rule="Furniture" />
+        <Exclude Rule="MountedDevice" />
+        <Placement Rule="UseBlocked" />
+        <RotationMode Value="HorizontalRotate180" />
+        <BasePowerUsage Value="3" />
+        <ActivePowerUsage Value="33.75" />
+        <DisplayName Value="Inline Titanium Ballast Tank" />
+        <PrefabSummary>Trim tanks of the infamous Depth-Raiders, sunk into the armour. Osmotic cells drive the water out in silence, and no inch of deck is lost. Needs 4 hull blocks in a row, Alloy or better. Adds the Ballast Tanks gauges to the Devices bar.</PrefabSummary>
+        <Sprite PixelsPerUnit="256" PivotX="0.375" PivotY="0.5" SizeX="4" SizeY="1" BlocksLight="true" OccludesLight="false" Layer="HullOver" Order="3">
+            <TextureRef Id="AdvancedHullEquipment.InlineTitaniumBallastTank_Dif" />
+        </Sprite>
+        <!-- Behind the glass of the turbine, which is transparent. Higher than it by the step between two blades. -->
+        <Sprite Name="Blades" PivotX="0.5" PivotY="0.5" SizeX="0.4922" SizeY="0.5234" BlocksLight="true" OccludesLight="false" Layer="HullOver" Order="2" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="AdvancedHullEquipment.InlineTitaniumBallastTankBlades_Dif" />
+            <Position X="-0.4883" Y="0.0586" Z="0" />
+        </Sprite>
+        <Sprite Name="Glow" PixelsPerUnit="256" PivotX="0.375" PivotY="0.5" SizeX="4" SizeY="1" Layer="HullOver" Order="4" OccludesLight="false" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="AdvancedHullEquipment.InlineTitaniumBallastTankGlow_Dif" />
+        </Sprite>
+        <Sprite Name="Beat" PixelsPerUnit="256" PivotX="0.375" PivotY="0.5" SizeX="4" SizeY="1" Layer="HullOver" Order="4" OccludesLight="false" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="AdvancedHullEquipment.InlineTitaniumBallastTankGlow_Dif" />
+        </Sprite>
+        <Sprite Name="Console" PivotX="0.5" PivotY="0.5" SizeX="0.8125" SizeY="1" BlocksLight="true" OccludesLight="false" Layer="HullOver" Order="4" WaterBlock="false" SunShadow="false">
+            <TextureRef Id="AdvancedHullEquipment.InlineTitaniumBallastTankConsole_Dif" />
+            <Position X="0.3555" Y="0" Z="0" />
+        </Sprite>
+        <Sprite Name="WaterLevel" PivotX="0.5" PivotY="0" SizeX="0.070" SizeY="0.391" Layer="HullOver" Order="5">
+            <TextureRef Id="BallastTank_WaterLevel_Dif" />
+            <Position X="0.504" Y="-0.195" Z="0" />
+        </Sprite>
+        <PowerLights>
+            <Red X="0.195" Y="0.195" />
+            <Green X="0.305" Y="0.195" />
+        </PowerLights>
+        <!-- The blades go down to fill and up to purge. The mod expects the signals in this order. -->
+        <Animation Driver="Continuous">
+            <AnimSignalRef Id="Direction" />
+            <AnimationClipRef Id="AdvancedHullEquipment.InlineBallastBlades" />
+        </Animation>
+        <Animation Driver="Continuous">
+            <AnimSignalRef Id="Running" />
+            <AnimationClipRef Id="AdvancedHullEquipment.InlineBallastGlow" />
+        </Animation>
+        <Animation Driver="Continuous">
+            <AnimSignalRef Id="AdvancedHullEquipment.Purging" />
+            <AnimationClipRef Id="AdvancedHullEquipment.InlineBallastBeat" />
+        </Animation>
+        <TankVolume Value="300" />
+        <PumpSpeed Value="4" />
+        <PhysicsProperties Mass="3.6" Displacement="6" />
+        <Grids>
+            <Grid X="0" Y="0" />
+            <Grid X="-1" Y="0" />
+            <Grid X="1" Y="0" />
+            <Grid X="2" Y="0" />
+        </Grids>
+        <GridRules>
+            <Require x="-1" Flag="Hull" />
+            <Require x="0" Flag="Hull" />
+            <Require x="1" Flag="Hull" />
+            <Require x="2" Flag="Hull" />
+        </GridRules>
+        <Colliders>
+            <BoxCollider IsTrigger="true">
+                <Offset X="0.5" Y="0" />
+                <Size X="4" Y="1" />
+            </BoxCollider>
+        </Colliders>
+        <ResourceRequirement Quantity="24">
+            <ThingRef Id="AdvancedAlloys"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="6">
+            <ThingRef Id="Electronics"/>
+        </ResourceRequirement>
+        <ResourceRequirement Quantity="8">
+            <ThingRef Id="Wire"/>
+        </ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageTitaniumOreNickel10" />
+        <Flammability CanBurn="true" Combustibility="0.1" AutoExtinguish="0.1" DamagePerTick="0.01"/>
+        <!-- From above, or from below as a block of hull: a room is 2 cells high, so its floor is at -2. -->
+        <InteractCells>
+            <Cell X="0" Y="1" />
+            <Cell X="1" Y="1" />
+            <Cell X="-1" Y="1" />
+            <Cell X="2" Y="1" />
+            <Cell X="0" Y="-1" />
+            <Cell X="1" Y="-1" />
+            <Cell X="-1" Y="-1" />
+            <Cell X="2" Y="-1" />
+            <Cell X="0" Y="-2" />
+            <Cell X="1" Y="-2" />
+            <Cell X="-1" Y="-2" />
+            <Cell X="2" Y="-2" />
+        </InteractCells>
+    </BallastTank>
+</Defs>

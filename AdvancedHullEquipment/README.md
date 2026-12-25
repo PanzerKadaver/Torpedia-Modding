@@ -6,12 +6,13 @@ Straight from the marvels of the Last War, new equipment arrives at the Shipyard
 - **[Ore scanning](#ore-scanning) :** **Ore Scanners** and **Magnetron Domes**, to see ores through rock.
 - **[Radar](#radar) :** three **Radar Antennas**, to see farther.
 - **[Snorkels](#snorkels) :** a **telescopic snorkel**, an **osmotic snorkel** that works at any depth, and its **regulator**.
+- **[Inline Ballast Tanks](#inline-ballast-tanks) :** ballast tanks built into the hull, which leave your decks free.
 
 ![A submarine near the surface, with domes on the corners of its hull, a snorkel and a radar antenna on top](images/hull.png)
 
 > **Before you add it to a game in progress :** this mod changes the game's own sonars and radar. A sonar hears nothing until there is a **Sonar Dome** on the hull, and the Radar Station no longer widens the view without a **Radar Antenna**. Keep materials ready for a first Sonar Dome : 3 Iron Sheets and 2 Copper Wire.
 
-- **Version :** 3.24.3, tested with Torpedia 0.1.6091.
+- **Version :** 3.25.2, tested with Torpedia 0.1.6091.
 - **Requires :** TorpediaML 0.6.0 or later, and [Mod Persistent Data](../ModPersistentData/README.md), which keeps the ore that you chose on the selector in each saved game. Without them, the game turns the mod off and shows a message.
 
 ![The six consoles: Sonar Mk III, Ore Scanner Mk I, Mk II and Mk III, Radar Station, Osmotic Regulator](images/console-sheet.png)
@@ -85,6 +86,26 @@ A snorkel is the way out for the exhaust of your generators. It stands on two so
 
 *The Osmotic Regulator is the console at the right, below the snorkel. The other one is the Radar Station.*
 
+## Inline Ballast Tanks
+
+Ballast tanks that sit inside the hull itself, as a torpedo tube does, and take no room aboard.
+
+![The Inline Ballast Tanks, in Alloy and in Titanium, each in a row of hull blocks](images/inline-ballasts.png)
+
+- **Where they go :** in 4 hull blocks in a row, Alloy or better. Only full blocks count : no corner, door or hatch. While a tank is there, its blocks cannot be replaced by weaker ones.
+- **Your crew** reaches them from the room above or the room below.
+- **Both ways round :** turn the tank with the game's rotation key to mirror it. Its console stays readable.
+- They work with your other ballast tanks, and have their gauges in the same window.
+
+All this room has a price. Compared with the game's tank of the same material, an inline one holds half the water, pumps about three times slower and costs twice as much. It also weighs half as much, and draws a quarter less power while it pumps.
+
+| | Water | Pump | Power while pumping |
+|---|---|---|---|
+| Alloy Ballast Tank, from the game | 400 L | 10 L/s | 30 kW |
+| **Inline Alloy Ballast Tank** | 200 L | 3.5 L/s | 22.5 kW |
+| Titanium Ballast Tank, from the game | 600 L | 12 L/s | 45 kW |
+| **Inline Titanium Ballast Tank** | 300 L | 4 L/s | 33.75 kW |
+
 ## When something is wrong
 
 An orange lamp blinks on the console, the sonar's screen says what is missing, and a Terminal shows the names of the devices at fault in orange.
@@ -134,6 +155,8 @@ The names of the domes say which quarter they open : TR is top right, BR bottom 
 | Snorkel Mk II | 1 kW | 5 Steel, 4 Steel Screws, 4 Wire |
 | Osmotic Snorkel Mk III | 2 kW | 6 Steel, 6 Steel Screws, 3 Advanced Alloys, 3 Electronics, 5 Wire, 1 Computer |
 | Osmotic Regulator | 2 kW | 4 Advanced Alloys, 4 Steel Screws, 5 Wire, 2 Electronics, 2 Computer |
+| Inline Alloy Ballast Tank | 2 kW, 22.5 kW while pumping | 28 Alloys, 6 Wire |
+| Inline Titanium Ballast Tank | 3 kW, 33.75 kW while pumping | 24 Advanced Alloys, 6 Electronics, 8 Wire |
 
 The domes and the antennas draw this power only while they are in use, and the snorkels only while their mast is out or rises.
 

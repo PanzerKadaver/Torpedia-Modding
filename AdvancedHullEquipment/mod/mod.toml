@@ -1,8 +1,8 @@
 id = "advanced-hull-equipment"
 name = "Advanced Hull Equipment"
-version = "3.24.3"
+version = "3.25.2"
 author = "PanzerKadaver"
-description = "Equipment for the hull, and the consoles that work with it. Sonar Mk III, with two beams. Three Ore Scanners that show ores through rock on the sonar's screen. Sonar Domes and Magnetron Domes (Mk I to IV, 100 to 400 m) for the hull corners: each opens a quarter of the screen, and a console takes domes up to one mark above its own. A telescopic Snorkel Mk II, an Osmotic Snorkel Mk III that lets generators run at any depth, and an Osmotic Regulator that gives them their power back with depth. A Radar Station with a screen, and three Radar Antennas. Requires TorpediaML (code mod) and Mod Persistent Data."
+description = "Equipment for the hull, and the consoles that work with it. Sonar Mk III, with two beams. Three Ore Scanners that show ores through rock on the sonar's screen. Sonar Domes and Magnetron Domes (Mk I to IV, 100 to 400 m) for the hull corners: each opens a quarter of the screen, and a console takes domes up to one mark above its own. A telescopic Snorkel Mk II, an Osmotic Snorkel Mk III that lets generators run at any depth, and an Osmotic Regulator that gives them their power back with depth. A Radar Station with a screen, and three Radar Antennas. Inline Ballast Tanks in Alloy and Titanium, built into the hull. Requires TorpediaML (code mod) and Mod Persistent Data."
 requires = ["mod-persistent-data >= 1.0.0"]
 assets = [
 "Data/StartTheGameWithTorpediaML.xml",
@@ -10,6 +10,7 @@ assets = [
 "Data/Domes.xml",
 "Data/Snorkel.xml",
 "Data/Regulator.xml",
+"Data/InlineBallasts.xml",
 "Data/Radar.xml",
 "Data/Sonar.xml",
 ]

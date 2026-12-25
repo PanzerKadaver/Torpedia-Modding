@@ -4,6 +4,12 @@ Every version of Advanced Hull Equipment, the test ones included. Most of them w
 
 The mod was named Ore Scanner (`ore-scanner`) until 3.3.4.
 
+## 2026-12-25
+
+- **3.25.2** (public version) : the rivets and screws of the Inline Ballast Tanks are redrawn, and no longer come from the game's hulls.
+- **3.25.1** : the Inline Ballast Tanks take the tint of the water with the depth, as the hull around them does.
+- **3.25.0** : the Inline Alloy and Titanium Ballast Tanks come from Advanced Construction, where they were only in test versions. Same pieces : a save that has some keeps them.
+
 ## 2026-12-24
 
 - **3.24.3** (first public version) : no "FoW range" line for the Radar Station and the Osmotic Regulator, in the Codex and the build menu.

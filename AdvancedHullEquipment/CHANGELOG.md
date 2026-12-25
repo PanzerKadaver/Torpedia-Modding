@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.25.2 - 2026-12-25
+
+- Inline Alloy Ballast Tank and Inline Titanium Ballast Tank : ballast tanks built into 4 hull blocks in a row, Alloy or better. Half the water of the game's own tanks and a slower pump, but they take no room aboard.
+
 ## 3.24.3 - 2026-12-24
 
 First public version. The earlier ones were only for testing.

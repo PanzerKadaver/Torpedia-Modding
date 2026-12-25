@@ -3,7 +3,7 @@
 Straight from the marvels of the Last War, new equipment arrives at the Shipyard ! Increase your submarine's capabilities like never before, conquer the Depths, mine riches, and come back to Port with new stories to tell.
 
 - **[Sonar](#sonar) :** a Sonar Mk III with two beams, and **Sonar Domes** to mount on the hull.
-- **[Ore scanning](#ore-scanning) :** **Ore Scanners** and **Magnetron Domes**, to see ores through rock.
+- **[Ore scanning](#ore-scanning) :** **Ore Scanners** and **Magnetron Domes**, to see ores and oil through rock.
 - **[Radar](#radar) :** three **Radar Antennas**, to see farther.
 - **[Snorkels](#snorkels) :** a **telescopic snorkel**, an **osmotic snorkel** that works at any depth, and its **regulator**.
 - **[Inline Ballast Tanks](#inline-ballast-tanks) :** ballast tanks built into the hull, which leave your decks free.
@@ -12,7 +12,7 @@ Straight from the marvels of the Last War, new equipment arrives at the Shipyard
 
 > **Before you add it to a game in progress :** this mod changes the game's own sonars and radar. A sonar hears nothing until there is a **Sonar Dome** on the hull, and the Radar Station no longer widens the view without a **Radar Antenna**. Keep materials ready for a first Sonar Dome : 3 Iron Sheets and 2 Copper Wire.
 
-- **Version :** 3.25.2, tested with Torpedia 0.1.6091.
+- **Version :** 3.26.0, tested with Torpedia 0.1.6091.
 - **Requires :** TorpediaML 0.6.0 or later, and [Mod Persistent Data](../ModPersistentData/README.md), which keeps the ore that you chose on the selector in each saved game. Without them, the game turns the mod off and shows a message.
 
 ![The six consoles: Sonar Mk III, Ore Scanner Mk I, Mk II and Mk III, Radar Station, Osmotic Regulator](images/console-sheet.png)
@@ -43,17 +43,17 @@ Changes to the game's own sonars : they sweep more slowly (8 s instead of 6 for 
 
 An **Ore Scanner** adds the ores to the sonar's screen, as coloured dots, even behind rock. It needs a sonar that is on, and **Magnetron Domes** : they go on the corners too, and follow the same marks and ranges as the Sonar Domes. In each quarter, ores are found only where both domes reach.
 
-<img src="images/sonar.png" width="640" alt="The sonar's window with an Ore Scanner Mk III: ores as coloured dots on the scope, and the ore selector at the right">
+<img src="images/sonar.png" width="640" alt="Two captures: at the left, the sonar's screen with ores as coloured dots; at the right, the selector of the Ore Scanner Mk III">
 
-*The size buttons, x1 to x2.5, come from Large Sonar, not from this mod.*
+*Two captures : the ores on the sonar's screen, and the selector of the Mk III. The size buttons, x1 to x2.5, come from Large Sonar, not from this mod.*
 
 | | Finds | Works with |
 |---|---|---|
 | **Ore Scanner Mk I** | Coal, iron, copper and silica | Any sonar |
-| **Ore Scanner Mk II** | All eight ores : nickel, titanium, gold and uranium too | Sonar Mk II or III |
-| **Ore Scanner Mk III** | All eight ores, with a selector to show only one | Sonar Mk III |
+| **Ore Scanner Mk II** | All eight ores : nickel, titanium, gold and uranium too, and oil deposits | Sonar Mk II or III |
+| **Ore Scanner Mk III** | All eight ores and oil deposits, with a selector to show only one | Sonar Mk III |
 
-- To use the selector, click an ore, turn the knob, or use the mouse wheel over the knob. Your choice is kept in each saved game.
+- To use the selector, click an ore or oil, turn the knob, or use the mouse wheel over the knob. Your choice is kept in each saved game.
 - The Mk II and the Mk III also show your crew members who are outside, as white rings.
 
 ## Radar

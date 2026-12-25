@@ -49,7 +49,7 @@
     <Sonar Id="OreScannerMk2" Parent="Sonar.Base" Tier="2">
         <BasePowerUsage Value="18" />
         <DisplayName Value="Ore Scanner Mk II" />
-        <PrefabSummary>A refined Ore Scanner. Its wave-phase shifting, once used to unmask the Depth-Raiders' silent hulls, now reveals all kinds of ores through rock. Also shows your divers. Requires a working Sonar Mk II or III and Magnetron Domes (Mk I to III) on the hull. In case of error, an orange diode will flash.</PrefabSummary>
+        <PrefabSummary>A refined Ore Scanner. Its wave-phase shifting, once used to unmask the Depth-Raiders' silent hulls, now reveals all kinds of ores, and oil, through rock. Also shows your divers. Requires a working Sonar Mk II or III and Magnetron Domes (Mk I to III) on the hull. In case of error, an orange diode will flash.</PrefabSummary>
         <Sprite PixelsPerUnit="256" PivotX="0.5" PivotY="0.25" SizeX="1" SizeY="2" Layer="Devices" Order="0">
             <TextureRef Id="OreScannerMk2_Dif" />
         </Sprite>

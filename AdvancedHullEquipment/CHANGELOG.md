@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.26.0 - 2026-12-25
+
+- The Ore Scanners Mk II and Mk III find oil deposits too, through rock. On the selector of the Mk III, oil has its own place, between uranium and ALL. Thanks to the player who asked for it !
+
 ## 3.25.2 - 2026-12-25
 
 - Inline Alloy Ballast Tank and Inline Titanium Ballast Tank : ballast tanks built into 4 hull blocks in a row, Alloy or better. Half the water of the game's own tanks and a slower pump, but they take no room aboard.

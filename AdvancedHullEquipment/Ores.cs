@@ -4,7 +4,7 @@ using Torpedia;
 namespace AdvancedHullEquipment;
 
 /// <summary>
-/// The ores the scanner shows, clockwise around the selector. Oil and tar are left to the sonar's own echoes. Each one is a sonar kind of its own, past the game's.
+/// The ores the scanner shows, clockwise around the selector, and oil. Tar is left to the sonar's own echoes. Each one is a sonar kind of its own, past the game's.
 /// </summary>
 public static class Ores
 {
@@ -23,6 +23,7 @@ public static class Ores
         new("TitaniumVein", "TITANIUM", "Ti", Rgb(0x3090FF)),
         new("GoldVein", "GOLD", "Au", Rgb(0xFFF030)),
         new("UraniumVein", "URANIUM", "U", Rgb(0x58F03C)),
+        new("OilDespot", "OIL", "Oil", Rgb(0xFFA890)),
     ];
 
     /// <summary>The selector's place, shared by every Mk III: 0 shows every ore, n shows only the nth.</summary>
@@ -41,8 +42,8 @@ public static class Ores
 
     public static int IndexOf(SonarKind kind) => (byte)kind - FirstKind;
 
-    /// <summary>Nickel, titanium, gold and uranium: an Ore Scanner Mk I does not find them. The others (coal, iron, copper, silica) are common.</summary>
-    public static bool IsRare(int index) => All[index].Mineable is "NickelVein" or "TitaniumVein" or "GoldVein" or "UraniumVein";
+    /// <summary>Nickel, titanium, gold, uranium and oil: an Ore Scanner Mk I does not find them. The others (coal, iron, copper, silica) are common.</summary>
+    public static bool IsRare(int index) => All[index].Mineable is "NickelVein" or "TitaniumVein" or "GoldVein" or "UraniumVein" or "OilDespot";
 
     /// <summary>Those that a Mk II and a Mk III find, and those of a Mk I.</summary>
     public static readonly int[] EveryOre = [.. Enumerable.Range(0, All.Length)];

@@ -548,6 +548,22 @@ When the player updates your mod again, both are put together. What the older ve
 
 The older version reads a field by its name only. If a newer version gives the same name another meaning, such as metres instead of feet, the older one takes it wrongly. **Give a field a new name when its meaning changes,** as `Velocity` and `Knots` in the example above.
 
+## Look at your data in the game
+
+Mod Persistent Data 1.1.0 and later can show what each mod has in a save. It is off by default.
+
+1. Open **Settings** > **Mod settings**, choose **Mod Persistent Data**, tick **Debug: show the data of the mods in the Load Game screen**, and press **Apply**.
+
+   ![The Mod settings tab of the game, on Mod Persistent Data, with its debug setting ticked](images/debug-setting.png)
+
+2. Open **Load Game**, and choose a save.
+
+Under the picture of the save, **Mod data** has one line per mod with data in it, named by the id of the mod. Open it to see its XML. You can select the text and copy it, but not change it.
+
+![The Mod data part of the Load Game screen: three mods, two of them open on their XML](images/mod-data.png)
+
+It shows the save as it is on the disk : save your game first to see your last values. The data of the mods that are not there is shown too. For a file larger than 64 KB, only the start is shown.
+
 ## How much you can keep
 
 | Size of your data | What happens |

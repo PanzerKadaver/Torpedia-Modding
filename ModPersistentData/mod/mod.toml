@@ -1,8 +1,11 @@
 id = "mod-persistent-data"
 name = "Mod Persistent Data"
-version = "1.0.0"
+version = "1.1.0"
 author = "PanzerKadaver"
 description = "Handles mod persistent data by adding a <mod-id>-data.xml to the save file. If said mod is removed, disabled or crashed, the XML data file will be safely ignored, and kept until the mod comes back."
 assets = [
 "Data/StartTheGameWithTorpediaML.xml",
 ]
+
+[torpediaml]
+required_version = "0.6.0"

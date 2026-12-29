@@ -20,6 +20,7 @@ public sealed class ModPersistentDataMod : ITorpediaMod
     {
         PersistentData.Warn = context.LogWarning;
         context.Harmony.PatchAll(typeof(ModPersistentDataMod).Assembly);
+        SavedDataView.Install(context);
         context.Log("mods can keep data in saved games");
         // Last: if a patch above fails, the game turns the mod off as well.
         context.RegisterDefTag(nameof(ModPersistentDataNeedsTorpediaML), typeof(ModPersistentDataNeedsTorpediaML));
@@ -202,7 +203,7 @@ public static class PersistentData
     {
         foreach (ZipEntry entry in zip)
         {
-            if (!entry.IsFile || !entry.Name.EndsWith(_suffix, StringComparison.Ordinal) || entry.Name.Contains('/') || known.Contains(entry.Name))
+            if (!IsNamedAsOurs(entry) || known.Contains(entry.Name))
             {
                 continue;
             }
@@ -221,6 +222,36 @@ public static class PersistentData
             }
         }
     }
+
+    /// <summary>The files of the mods in a save, whether these mods are there or not, by mod id. At most the first bytes of each.</summary>
+    internal static List<SavedDataView.Page> Peek(string path, int most)
+    {
+        List<SavedDataView.Page> pages = [];
+        try
+        {
+            using FileStream file = new(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+            using ZipFile zip = new(file);
+            foreach (ZipEntry entry in zip)
+            {
+                if (!IsNamedAsOurs(entry))
+                {
+                    continue;
+                }
+                byte[] start = new byte[most];
+                using Stream stream = zip.GetInputStream(entry);
+                int length = stream.ReadAtLeast(start, most, throwOnEndOfStream: false);
+                // One that cannot be read is shown too: it is what the modder is looking for.
+                pages.Add(new SavedDataView.Page(entry.Name[..^_suffix.Length], start[..length], Math.Max(entry.Size, length)));
+            }
+        }
+        catch (Exception e)
+        {
+            Warn("the data of the mods in this save cannot be shown: " + e.Message);
+        }
+        return [.. pages.OrderBy(page => page.ModId, StringComparer.OrdinalIgnoreCase)];
+    }
+
+    private static bool IsNamedAsOurs(ZipEntry entry) => entry.IsFile && entry.Name.EndsWith(_suffix, StringComparison.Ordinal) && !entry.Name.Contains('/');
 
     private static byte[] Bytes(ZipFile zip, ZipEntry entry)
     {

@@ -4,7 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <PathMap>$(MSBuildProjectDirectory)=.</PathMap>
     <DebugType>embedded</DebugType>
     <GenerateDependencyFile>false</GenerateDependencyFile>
@@ -13,6 +13,10 @@
   <!-- The game's, TorpediaML's and Harmony's assemblies are not in this repository. See README.md. -->
   <ItemGroup>
     <Reference Include="Torpedia" HintPath="..\refs\Torpedia.dll" Private="false" />
+    <Reference Include="Brutal.Core" HintPath="..\refs\Brutal.Core.dll" Private="false" />
+    <Reference Include="Brutal.ImGui" HintPath="..\refs\Brutal.ImGui.dll" Private="false" />
+    <Reference Include="Brutal.ImGui.Abstractions" HintPath="..\refs\Brutal.ImGui.Abstractions.dll" Private="false" />
+    <Reference Include="Brutal.Numerics" HintPath="..\refs\Brutal.Numerics.dll" Private="false" />
     <Reference Include="Tomlet" HintPath="..\refs\Tomlet.dll" Private="false" />
     <Reference Include="ICSharpCode.SharpZipLib" HintPath="..\refs\ICSharpCode.SharpZipLib.dll" Private="false" />
     <Reference Include="0Harmony" HintPath="..\refs\0Harmony.dll" Private="false" />

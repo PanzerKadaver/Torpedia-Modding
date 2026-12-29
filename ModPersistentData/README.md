@@ -2,10 +2,10 @@
 
 Handles mod persistent data by adding a `<mod-id>-data.xml` to the save file. If said mod is removed, disabled or crashed, the XML data file will be safely ignored, and kept until the mod comes back.
 
-It does nothing by itself: install it when another mod asks for it.
+It does nothing by itself : install it when another mod asks for it.
 
-- **Version:** 1.0.0, tested with Torpedia 0.1.6091.
-- **Requires:** TorpediaML 0.5.0 or later. Without it, the game turns the mod off and shows a message.
+- **Version :** 1.1.0 ([changelog](CHANGELOG.md)), tested with Torpedia 0.1.6091.
+- **Requires :** TorpediaML 0.6.0 or later. Without it, the game turns the mod off and shows a message.
 
 ## Install
 
@@ -27,6 +27,8 @@ The data is also kept when you go back to an older version of a mod, and when a 
 
 To keep the data of your own mod in the saves, see the [guide for modders](MODDING.md).
 
+To look at what the mods have in a save, turn on **Debug: show the data of the mods in the Load Game screen**, in **Settings** > **Mod settings** > **Mod Persistent Data**, and press **Apply**. See [Look at your data in the game](MODDING.md#look-at-your-data-in-the-game).
+
 ## Build it yourself
 
 You only need this if you do not want to use the ready-made mod, or if you want to change its code. It takes a few minutes, and works on Windows.
@@ -34,7 +36,7 @@ You only need this if you do not want to use the ready-made mod, or if you want 
 ### 1. What you need
 
 - **Torpedia and [TorpediaML](https://github.com/TorpediaML/TorpediaML),** installed. Start the game once with `TorpediaML.exe` to check that both work.
-- **The [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).** Take the SDK, not the Runtime. A newer one works too. To check it, open PowerShell and type `dotnet --version`: the answer must start with `10.`, or a higher number.
+- **The [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).** Take the SDK, not the Runtime. A newer one works too. To check it, open PowerShell and type `dotnet --version` : the answer must start with `10.`, or a higher number.
 
 ### 2. Get the source code
 
@@ -46,7 +48,7 @@ Open the unzipped folder, the one that holds the `ModPersistentData` folder. Hol
 
 The mod is compiled against files of the game and of TorpediaML. They are on your PC, and are not in this repository. Put them in a folder named `refs`.
 
-Change the first line if your TorpediaML is elsewhere: it is the folder that holds `TorpediaML.exe`.
+Change the first line if your TorpediaML is elsewhere : it is the folder that holds `TorpediaML.exe`.
 
 ```powershell
 $ml = "C:\Program Files\Ahwoo\Games\TorpediaML"
@@ -56,7 +58,7 @@ Copy-Item "$ml\TorpediaML\*.dll" refs
 
 This does not start the game. The `refs` folder must now hold many DLLs, `Torpedia.dll` and `0Harmony.dll` among them.
 
-These files belong to their makers: keep them for yourself, and do not publish them.
+These files belong to their makers : keep them for yourself, and do not publish them.
 
 ### 4. Compile the mod
 
@@ -68,7 +70,7 @@ It must end with **Build succeeded** and 0 errors, in the language of your PC. T
 
 ### 5. Install it
 
-Close the game first. Then copy the mod to your Mods folder:
+Close the game first. Then copy the mod to your Mods folder :
 
 ```powershell
 $to = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games\Torpedia\Mods\mod-persistent-data'
